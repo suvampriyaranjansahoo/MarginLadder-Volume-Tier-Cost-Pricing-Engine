@@ -73,14 +73,14 @@ At ₹1,991 (BSE close on results day, **not today's price**): market cap ₹95,
 
 ### Peer-calibrated working-capital sensitivity (case financials re-run)
 
-| Case | Days | 3-year IRR | Cash payback (years) |
-|---|---:|---:|---:|
-| Case assumption | 45 | 75.8% | 1.96 |
-| Ramkrishna cash cycle | 86 | 43.9% | 2.34 |
-| Sansera cash cycle | 98 | 38.9% | 2.40 |
-| Bharat Forge cash cycle | 136 | 28.4% | 2.54 |
+| Case | Receivable / inventory / payable days | Effective days on revenue | 3-year IRR | Cash payback (years) |
+|---|---:|---:|---:|---:|
+| Case assumption | - | 45 | 75.8% | 1.96 |
+| Ramkrishna receivable, inventory and payable days | 68 / 210 / 193 | 75 | 49.8% | 2.27 |
+| Sansera receivable, inventory and payable days | 65 / 169 / 136 | 78 | 48.0% | 2.29 |
+| Bharat Forge receivable, inventory and payable days | 85 / 195 / 144 | 105 | 36.4% | 2.43 |
 
-Read this as a sensitivity, not a forecast. These companies have different export, inventory and capex profiles. The useful conclusion is that the case's 45-day input is lighter than all peer cash cycles, so 75.8% is an optimistic case rather than a calibrated base case.
+Method: receivable days apply to revenue. Inventory and payable days are measured on material cost, so they are applied to the case's material share of revenue, then converted to effective days on revenue. The cash conversion cycle itself is never used as a revenue multiplier. Read this as a sensitivity, not a forecast: these companies have different export, inventory and capex profiles, and inventory and payables are assumed to scale with the case's material share. The case's 45-day input is lighter than every peer, so 75.8% is an optimistic case rather than a calibrated base case.
 
 ## Limits
 

@@ -1,119 +1,120 @@
 # MarginLadder
 
-### Product Finance Case Study: Should a manufacturer fund RFQ-to-quote automation?
+### Product Finance case study: should a manufacturer fund RFQ-to-quote automation?
 
-**MarginLadder is a decision system for testing whether faster, more controlled quotation can create enough incremental contribution to justify an ₹8 lakh investment.**
+**A decision system that tests whether faster, more controlled quoting can win back enough contribution to justify an ₹8 lakh build, checked against three audited forging companies.**
 
-[Watch the product](#interactive-decision-system) · [Read the recommendation](#investment-recommendation) · [Inspect the economics](#financial-bridge) · [Run it locally](#run-the-demo)
+[![CI](https://github.com/suvampriyaranjansahoo/MarginLadder-Volume-Tier-Cost-Pricing-Engine/actions/workflows/ci.yml/badge.svg)](https://github.com/suvampriyaranjansahoo/MarginLadder-Volume-Tier-Cost-Pricing-Engine/actions/workflows/ci.yml) ![Tests](https://img.shields.io/badge/reconciliation-64%20of%2064-2ea44f) ![Case](https://img.shields.io/badge/case-hypothetical-orange)
 
-> **Independent portfolio case.** This is a hypothetical Pune auto-components manufacturer. All RFQ, quote and operating records are synthetic or assumption-led. Bharat Forge, Sansera Engineering and Ramkrishna Forgings are used only as public FY26 range references; this project is not affiliated with, deployed by, or based on internal data from any of them.
+### ▶ Try it in 30 seconds, no install
+**[Open the live decision dashboard](https://suvampriyaranjansahoo.github.io/MarginLadder-Volume-Tier-Cost-Pricing-Engine/business_dashboard.html)** · [Costing demo](https://suvampriyaranjansahoo.github.io/MarginLadder-Volume-Tier-Cost-Pricing-Engine/costing_demo.html) · [Approval card](https://suvampriyaranjansahoo.github.io/MarginLadder-Volume-Tier-Cost-Pricing-Engine/approval_card.html)
 
-## Investment question
+> **Independent portfolio case.** This is a hypothetical Pune auto-components manufacturer. All RFQ, quote and operating records are synthetic or assumption-led. There are no production users, no real customer interviews, no UAT sign-off and no realised savings. Bharat Forge, Sansera Engineering and Ramkrishna Forgings appear only as public FY26 range references. This project is not affiliated with them and uses no internal information.
 
-The business faces a modelled **9-working-day quote cycle** against a **4-day target**. Management is considering an **₹8 lakh** workflow and costing build.
+**Jump to:** [Recommendation](#recommendation) · [Economics](#economics) · [Real-company check](#real-company-check) · [Product](#the-product) · [Pick your role](#pick-your-role) · [Run it](#run-it-locally) · [Limits](#limits)
 
-The financial question is not “can we automate?” It is:
+## Recommendation
+Quote cycle is modelled at **9 working days against a 4-day target**.
 
-> **Can reducing preventable RFQ delay recover enough contribution, after run cost and cash constraints, to justify staged investment?**
+**Fund measurement and a reversible workflow pilot. Do not approve full costing automation yet.** The model shows credible upside but cannot prove that delay, rather than price, fit or capacity, is why RFQs are lost.
 
-## Investment recommendation
-
-**Fund measurement and a reversible workflow pilot. Do not approve a full costing-automation rollout yet.**
-
-The model can show a credible upside, but it cannot prove causality. Before capital is released for scale, the team must establish whether delay—not another factor such as price, technical fit or plant capacity—is actually causing lost RFQs.
-
-| Decision | Rationale | Evidence required before moving forward |
+| Decision | Why | Evidence needed to move on |
 |---|---|---|
-| **Approve now:** measurement + workflow pilot | Low-regret way to make queue, ownership and approval delay visible | Stage timestamps, loss reasons, pricing parity and pilot usage |
-| **Defer:** broad costing automation | Costing is not yet proven to be the primary bottleneck | Observed share of cycle time spent in costing and rework |
-| **Scale later:** wider automation | Only if the pilot creates incremental contribution under downside assumptions | Conversion lift, margin protection, capacity confirmation and cash impact |
+| **Approve now:** measurement and workflow pilot | Cheap, reversible, makes queue and approval delay visible | Stage timestamps, loss reasons, pilot usage |
+| **Defer:** broad costing automation | Costing is not shown to be the bottleneck | Observed share of cycle time in costing and rework |
+| **Scale later:** wider automation | Only if the pilot lifts contribution in a downside case | Conversion lift, margin, capacity, cash |
 
-## Financial bridge
-
-The base case links operations to investment economics without treating an opportunity pool as a forecast.
-
-```text
-720 annual RFQs
-× 5% assumed lost RFQs                         = 36 lost RFQs
-× ₹20 lakh assumed average order value
-× 12% assumed contribution margin              = ₹86.4 lakh contribution pool
-× 25% assumed recoverable share                = ₹21.6 lakh recovered contribution
-− ₹2 lakh annual run cost                      = ₹19.6 lakh net annual contribution
-→ ₹8 lakh implementation fee / net benefit     = 4.9-month operating payback
+## Economics
+```mermaid
+flowchart LR
+  A["720 RFQs a year"] --> B["5% lost = 36"] --> C["x ₹20 lakh x 12% margin<br/>= ₹86.4 lakh pool"] --> D["25% recoverable<br/>= ₹21.6 lakh"] --> E["less ₹2 lakh run cost<br/>= ₹19.6 lakh net"] --> F["₹8 lakh build<br/>4.9 months operating payback"]
 ```
 
-| Modelled output | Result | Product-finance interpretation |
+| Output | Result | How to read it |
 |---|---:|---|
-| Lost-RFQ contribution pool | ₹86.4 lakh | Opportunity ceiling; it is not revenue or a forecast |
-| Recovered contribution | ₹21.6 lakh | Depends on the unobserved 25% win-back assumption |
-| Net contribution after run cost | ₹19.6 lakh | Operating view before tax and working capital |
-| Operating payback | 4.9 months | Useful for operating economics; do not call it cash payback |
-| Cash payback | 23.6 months | Includes tax and working-capital assumptions |
-| 3-year IRR | 75.8% | Includes working-capital release; must be stress-tested |
-| 3-year IRR without working-capital release | 43.0% | Shows that the return is sensitive to cash-release timing |
-| Break-even win-back | 11.6% | The required threshold, including one year of run cost |
+| Lost-RFQ contribution pool | ₹86.4 lakh | A ceiling, not a forecast |
+| Recovered contribution (base) | ₹21.6 lakh | Rests on an unobserved 25% win-back |
+| Operating payback | 4.9 months | Before tax and working capital. Not cash payback |
+| Cash payback | 23.6 months | After tax and working capital |
+| 3-year IRR (with / without working-capital release) | 75.8% / 43.0% | Return depends on when cash is released |
+| Break-even win-back | 11.6% (9.3% fee only) | Below this the build does not pay |
+| Deepest cash need | ₹14.8 lakh | Funding to arrange, not the fee alone |
+| Capacity fit | 46% | Spare capacity needed before wins are deliverable |
+| Load / queue wait | 78% / 31% load, 0.57 day wait | Queueing model, not observed |
 
-The model deliberately separates released estimator capacity from cash savings. Hours become cash only if cost is removed or the organisation converts the capacity into profitable additional work.
+Released estimator hours (5,400 gross, 4,680 net) are capacity, not cash. They become cash only if cost is removed or the time is sold.
 
-## Interactive decision system
+## Real-company check
+Audited FY26 consolidated NSE filings for [Bharat Forge, Sansera and Ramkrishna Forgings](docs/finance/real_company_benchmark.md) test the case. They do not create it.
 
-![MarginLadder interactive dashboard walkthrough](docs/dashboard_demo.gif)
+| Case input | Case | Public reference | Reading |
+|---|---:|---|---|
+| Quote margin on price | 12% | EBITDA 15.2% to 18.1% | Not like for like (quote margin is before overheads), but 12% is not aggressive |
+| Material share | 38.7% | 41.6% to 51.0% of revenue | Close |
+| Working capital | 45 days | 75 to 105 effective days on revenue | **Case is light** |
 
-The local application turns the financial questions into inspectable operating evidence.
+<details><summary><b>How the working-capital stress is calculated</b></summary>
+
+Receivable days apply to revenue. Inventory and payable days are measured on material cost, so they apply to the case's material share of revenue, then convert to effective days on revenue. The cash conversion cycle is never used as a revenue multiplier. Re-running the case:
+
+| Reference | Receivable / inventory / payable days | Effective days | 3-year IRR |
+|---|---:|---:|---:|
+| Case assumption | - | 45 | 75.8% |
+| Ramkrishna | 68 / 210 / 193 | 75 | 49.8% |
+| Sansera | 65 / 169 / 136 | 78 | 48.0% |
+| Bharat Forge | 85 / 195 / 144 | 105 | 36.4% |
+
+A sensitivity, not a forecast: these companies differ in exports, inventory and capex. The honest reading is that 75.8% is an optimistic case, not a calibrated base. See the [reconciliation log](docs/finance/data_reconciliation_log.md) and the [peer workbook](model/MarginLadder_peer_benchmark_extension.xlsx).
+</details>
+## The product
+![MarginLadder dashboard walkthrough](docs/dashboard_demo.gif)
 
 <p align="center">
-  <img src="docs/dash_decision.png" alt="MarginLadder investment decision dashboard" width="49%" />
-  <img src="docs/dash_risk.png" alt="MarginLadder risk and sensitivity dashboard" width="49%" />
+  <img src="docs/dash_decision.png" alt="Investment decision dashboard" width="49%" />
+  <img src="docs/dash_risk.png" alt="Risk and sensitivity dashboard" width="49%" />
 </p>
 
-| Interaction | Financial question it answers |
+| Try this | Question it answers |
 |---|---|
-| **Change steel price, yield, cycle time, energy, utilisation or working-capital days** | Does unit contribution remain attractive when key operating drivers move? |
-| **Review tiered costing and saved quote snapshots** | Is pricing repeatable, traceable and protected from rate/version drift? |
-| **Inspect approval and audit events** | Where does quote delay sit, and are commercial controls being followed? |
-| **Review queue and cycle-time diagnostics** | Is the economic hypothesis about waiting time plausible enough to pilot? |
-| **Compare against the public benchmark panel** | Are case assumptions within a visible sector range—and what remains different? |
+| Change steel price, yield, cycle time, energy, utilisation or working-capital days | Does unit contribution survive when drivers move? |
+| Calculate a tiered quote and open the saved snapshot | Is pricing repeatable and protected from rate drift? |
+| Approve a quote above the ₹25 lakh threshold, then read the audit trail | Are commercial controls followed? |
+| Read queue and cycle-time diagnostics | Is the waiting-time hypothesis worth a pilot? |
 
-> The real-time forging simulator is an illustrative unit-economics sensitivity tool. It is not a Bharat Forge cost model and it does not replace the full Excel cash-flow model for NPV, IRR or cash payback.
+The forging simulator is an illustrative sensitivity tool, not a Bharat Forge cost model, and does not replace the Excel cash-flow model for NPV, IRR or payback.
 
-## Public-data calibration: three forging peers
+<details><summary><b>Decision gates that would change the recommendation</b></summary>
 
-Audited FY26 consolidated NSE filings for Bharat Forge, Sansera Engineering and Ramkrishna Forgings are used to stress-test the case—not to create the case itself.
-
-| Derived peer range | How it is used |
-|---|---|
-| 15.2% to 18.1% EBITDA margin | Range context for the hypothetical 12% quote-margin assumption; not like-for-like |
-| 41.6% to 51.0% material share of revenue | Context for material sensitivity and the forging-economics view |
-| 86 to 136 cash-conversion-cycle days | Tests whether the case's 45-day working-capital input is too optimistic |
-
-The stress test shows the direction of risk: when the working-capital assumption moves from 45 days to peer cash cycles, modelled 3-year IRR falls from **75.8%** to **43.9%** at 86 days, **38.9%** at 98 days and **28.4%** at 136 days. That is a sensitivity, not a forecast. Read the source, reconciliation choices and limits in [the public-data benchmark note](docs/finance/real_company_benchmark.md), [reconciliation log](docs/finance/data_reconciliation_log.md) and formula-driven [peer workbook](model/MarginLadder_peer_benchmark_extension.xlsx).
-## Decision gates and downside controls
-
-The recommendation changes only when evidence changes.
-
-| Gate | Test | Decision implication |
+| Gate | Test | Implication |
 |---|---|---|
-| Bottleneck | If costing exceeds 40% of observed cycle time | Narrow the scope toward costing first |
-| Causality | If fewer than 25% of at least 20 coded lost RFQs are delay-related | Stop after the pilot gate; do not attribute win-back to workflow speed |
-| Capacity | If spare capacity is below the 46% break-even fit | Re-run economics for displacement before scale |
-| Realised lift | If pilot win-back is below 10% after six months | Do not fund the next release |
-| Commercial control | If pricing exceptions rise | Stop and correct pricing parity before expansion |
-## Run the demo
+| Bottleneck | Costing is over 40% of observed cycle time | Narrow scope to costing first |
+| Causality | Under 25% of at least 20 coded lost RFQs are delay-related | Stop after the pilot gate |
+| Capacity | Spare capacity below the 46% fit | Re-run economics for displacement |
+| Realised lift | Pilot win-back below 10% after six months | Do not fund the next release |
+| Commercial control | Pricing exceptions rise | Correct price parity before expansion |
+</details>
 
+## Pick your role
+| If you hire for | Start here |
+|---|---|
+| Product Finance / Finance Analyst | [Investment economics, cash, payback](docs/portfolio/role_paths/product_finance_analyst.md) · [FP&A, variance, reconciliation](docs/portfolio/role_paths/finance_analyst.md) |
+| Associate Product Manager | [Framing, MVP, metrics](docs/portfolio/role_paths/apm.md) |
+| Business Analyst | [Process, requirements, UAT](docs/portfolio/role_paths/business_analyst.md) |
+| Consulting Analyst | [Options, recommendation, sizing](docs/portfolio/role_paths/consulting_analyst.md) |
+| Project / Programme Manager | [Delivery, governance, critical path](docs/portfolio/role_paths/project_manager.md) |
+
+Five-minute path: [one-page brief](docs/portfolio/one_page_brief.md) → [evidence ledger](docs/portfolio/evidence_ledger.md) → [decision bridge](docs/finance/decision_bridge.md) → [model audit](docs/finance/model_audit.md) → [workflow check](docs/validation/ui_workflow_check.md).
+
+## Run it locally
 ```bash
 pip install -r requirements-dev.txt
-uvicorn application.server:app --reload
+uvicorn application.server:app --reload      # open http://127.0.0.1:8000, no account needed
+pytest && python -m finance.reconcile && python scripts/check_consistency.py
 ```
+The Python model matches **64 of 64** workbook cells. See the [investment memo](docs/portfolio/Investment_Memo.md).
 
-Open [http://127.0.0.1:8000](http://127.0.0.1:8000). No account is required; the local database is seeded with fictional RFQs. Start in the RFQ workspace, calculate a quote, inspect the audit trail, then use the forging-economics and business-case panels to challenge the investment case.
-## Quality and traceability
+## Limits
+No real customer data, **no production users**, **no real customer interviews**, no production deployment, no realised savings, no ERP integration, no internal company information. The live pages above are static prototypes, not the running application. The next step is observed stage timestamps and loss reasons from a real pilot; see the [validation plan](docs/portfolio/validation_plan.md).
 
-The financial reconciliation matches **64 of 64** checked workbook cells. Run `pytest`, `python -m finance.reconcile`, `python -m realdata.benchmark`, `python scripts/check_consistency.py` and `python scripts/portfolio_release_audit.py`. Inspect the [model audit](docs/finance/model_audit.md), [investment memo](docs/portfolio/Investment_Memo.md), [financial decision bridge](docs/finance/decision_bridge.md), [benchmark](docs/finance/real_company_benchmark.md), [reconciliation log](docs/finance/data_reconciliation_log.md), [workflow validation](docs/validation/ui_workflow_check.md) and [evidence ledger](docs/portfolio/evidence_ledger.md).
-
-## Scope boundary
-
-This project demonstrates a working local MVP and a finance-led investment case. It does **not** claim real customer data, **no production users**, **no real customer interviews**, production deployment, user adoption, realised savings, ERP integration, internal Bharat Forge information, or production-grade identity controls.
-
-The next valuable step is to capture observed stage timestamps, loss reasons and rate ownership from a real pilot, then re-run the case against measured—not assumed—drivers. See the [validation plan](docs/portfolio/validation_plan.md).
 ---
-Built by **Suvam Priyaranjan Sahoo** · [GitHub](https://github.com/suvampriyaranjansahoo) · [LinkedIn](https://linkedin.com/in/suvampriyaranjansahoo-18b7412bb) · [Portfolio](https://suvampriyaranjansahooportfolio.vercel.app)
+Built by **Suvam Priyaranjan Sahoo** · [GitHub](https://github.com/suvampriyaranjansahoo) · [LinkedIn](https://linkedin.com/in/suvam-priyaranjan-sahoo-18b7412bb) · [Portfolio](https://suvampriyaranjansahooportfolio.vercel.app)

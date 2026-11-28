@@ -7,6 +7,7 @@ methodology correction does not silently rewrite the retained v3.5 workbook.
 from __future__ import annotations
 
 from dataclasses import dataclass
+from itertools import accumulate
 from math import copysign
 
 
@@ -17,7 +18,9 @@ class InvestmentInputs:
     adoption_rate: float = 1.0
     successful_processing_rate: float = 1.0
     control_conversion: float = 0.0
-    treatment_conversion: float = 0.05
+    # Brief case: 5% of RFQs are lost and 25% of those are recoverable, so 1.25% of processed RFQs are incremental.
+    # 0.05 would assume every lost RFQ is recovered, which is the opportunity ceiling, not the base case.
+    treatment_conversion: float = 0.05 * 0.25
     average_order_value: float = 2_000_000.0
     contribution_margin: float = 0.12
     cannibalisation_rate: float = 0.0
@@ -154,10 +157,11 @@ def monthly_cash_flow(inputs: InvestmentInputs = InvestmentInputs()) -> list[dic
 def evaluate(inputs: InvestmentInputs = InvestmentInputs()) -> dict[str, object]:
     rows = monthly_cash_flow(inputs)
     flows = [float(row["free_cash_flow"]) for row in rows]
-    annual_flows = [sum(flows[y * 12:(y + 1) * 12]) for y in range(inputs.years + 1)]
+    # Year 0 is month 0 only (the build). Year k is months 12(k-1)+1 to 12k, discounted k years.
+    annual_flows = [flows[0]] + [sum(flows[12 * (y - 1) + 1:12 * y + 1]) for y in range(1, inputs.years + 1)]
     annual_rate = inputs.discount_rate
     return {"economics": incremental_orders(inputs), "monthly": rows, "annual_free_cash_flow": annual_flows,
             "npv": npv(annual_flows, annual_rate), "irr": irr(annual_flows),
             "mirr": mirr(annual_flows, annual_rate, annual_rate), "cash_payback_years": cash_payback(annual_flows),
-            "peak_funding": -min(0.0, min(__import__('itertools').accumulate(flows))),
+            "peak_funding": -min(0.0, min(accumulate(flows))),
             "recommendation": "invest" if npv(annual_flows, annual_rate) > 0 else "do_not_invest"}

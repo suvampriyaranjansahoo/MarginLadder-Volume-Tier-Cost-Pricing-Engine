@@ -95,14 +95,39 @@ def engine_sample_material_share() -> float:
     return float(r["net_material"] / r["price"])
 
 
+def effective_revenue_days(dso: float, dio: float, dpo: float, material_share: float) -> float:
+    """Revenue-based working-capital days that reproduce receivables + inventory - payables correctly.
+
+    Receivable days apply to revenue. Inventory and payable days in this benchmark are measured on material cost,
+    so they apply to material cost, which is `material_share` of revenue. The cash cycle is never used as a revenue multiplier.
+    """
+    return dso + material_share * (dio - dpo)
+
+
 def working_capital_stress() -> list[dict[str, float | None]]:
-    """Re-run the case under peer cash-cycle ranges; not a forecast for any peer."""
-    rows = []
-    for label, days in (("Case assumption", 45), ("Ramkrishna cash cycle", 86),
-                        ("Sansera cash cycle", 98), ("Bharat Forge cash cycle", 136)):
-        f = financials(0.25, FinancialAssumptions(working_capital_days=days))
-        rows.append({"case": label, "days": days, "irr": f["irr"], "payback_years": f["payback_years"]})
+    """Re-run the case with each peer's receivable, inventory and payable days on the right denominators.
+
+    Not a forecast for any peer. Inventory and payables are assumed to scale with the case's own material share.
+    """
+    ms = engine_sample_material_share()
+    rows: list[dict[str, float | None]] = [{"case": "Case assumption", "days": 45, "dso": None, "dio": None, "dpo": None}]
+    for label, company in (("Ramkrishna", rk), ("Sansera", se), ("Bharat Forge", bf)):
+        m = metrics(company)
+        days = round(effective_revenue_days(m["dso_days"], m["dio_days"], m["dpo_days"], ms))
+        rows.append({"case": f"{label} receivable, inventory and payable days", "days": days,
+                     "dso": m["dso_days"], "dio": m["dio_days"], "dpo": m["dpo_days"]})
+    rows.sort(key=lambda r: float(r["days"] or 0))
+    for r in rows:
+        f = financials(0.25, FinancialAssumptions(working_capital_days=int(r["days"] or 0)))
+        r["irr"], r["payback_years"] = f["irr"], f["payback_years"]
     return rows
+
+
+def _wc_row(r: dict[str, float | None]) -> str:
+    comps = "-" if r["dso"] is None else f"{r['dso']:.0f} / {r['dio']:.0f} / {r['dpo']:.0f}"
+    irr_text = "n/a" if r["irr"] is None else f"{r['irr'] * 100:.1f}%"
+    pay = "not within 3 years" if r["payback_years"] is None else f"{r['payback_years']:.2f}"
+    return f"| {r['case']} | {comps} | {r['days']} | {irr_text} | {pay} |"
 
 
 def render() -> str:
@@ -191,13 +216,11 @@ def render() -> str:
         "",
         "### Peer-calibrated working-capital sensitivity (case financials re-run)",
         "",
-        "| Case | Days | 3-year IRR | Cash payback (years) |",
-        "|---|---:|---:|---:|",
-        *[f"| {r['case']} | {r['days']} | {pct(r['irr']) if r['irr'] is not None else 'n/a'} | "
-          f"{r['payback_years']:.2f} |" if r["payback_years"] is not None else
-          f"| {r['case']} | {r['days']} | {pct(r['irr']) if r['irr'] is not None else 'n/a'} | not within 3 years |" for r in wc],
+        "| Case | Receivable / inventory / payable days | Effective days on revenue | 3-year IRR | Cash payback (years) |",
+        "|---|---:|---:|---:|---:|",
+        *[_wc_row(r) for r in wc],
         "",
-        "Read this as a sensitivity, not a forecast. These companies have different export, inventory and capex profiles. The useful conclusion is that the case's 45-day input is lighter than all peer cash cycles, so 75.8% is an optimistic case rather than a calibrated base case.",
+        "Method: receivable days apply to revenue. Inventory and payable days are measured on material cost, so they are applied to the case's material share of revenue, then converted to effective days on revenue. The cash conversion cycle itself is never used as a revenue multiplier. Read this as a sensitivity, not a forecast: these companies have different export, inventory and capex profiles, and inventory and payables are assumed to scale with the case's material share. The case's 45-day input is lighter than every peer, so 75.8% is an optimistic case rather than a calibrated base case.",
         "",
         "## Limits",
         "",

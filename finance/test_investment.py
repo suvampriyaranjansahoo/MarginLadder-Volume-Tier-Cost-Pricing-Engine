@@ -47,3 +47,24 @@ def test_mirr_and_negative_case_are_handled_honestly():
     assert mirr([-100, 60, 60], .1, .1) is not None
     result = evaluate(InvestmentInputs(treatment_conversion=0, implementation_capex=1_000_000))
     assert result["npv"] < 0 and result["recommendation"] == "do_not_invest"
+
+
+def test_annual_buckets_put_only_the_build_in_year_zero_and_keep_every_month():
+    r = evaluate(InvestmentInputs())
+    monthly = [row["free_cash_flow"] for row in r["monthly"]]
+    assert r["annual_free_cash_flow"][0] == monthly[0]
+    assert sum(r["annual_free_cash_flow"]) == pytest.approx(sum(monthly))
+    assert len(r["annual_free_cash_flow"]) == 4
+
+
+def test_default_inputs_are_the_brief_case_not_the_opportunity_ceiling():
+    e = evaluate(InvestmentInputs())["economics"]
+    assert e["incremental_orders"] == pytest.approx(9.0)      # 720 x 5% x 25%
+    ceiling = evaluate(InvestmentInputs(treatment_conversion=0.05))["economics"]["incremental_orders"]
+    assert ceiling == pytest.approx(36.0)
+
+
+def test_brief_case_payback_is_about_two_years_and_irr_is_below_the_legacy_figure_for_known_reasons():
+    r = evaluate(InvestmentInputs())
+    assert 1.9 < r["cash_payback_years"] < 2.1
+    assert 0.65 < r["irr"] < 0.76          # legacy twin shows 75.8%; it has a fee tax shield and annual timing

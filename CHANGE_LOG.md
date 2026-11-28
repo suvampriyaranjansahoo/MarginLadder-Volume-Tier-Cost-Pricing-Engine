@@ -1,5 +1,15 @@
 # Change log
 
+## 5.0.1 (corrections and README; application version unchanged)
+| Change | Why |
+|---|---|
+| `realdata/benchmark.py`: working-capital stress now applies receivable days to revenue and inventory and payable days to material cost (`effective_revenue_days`). Peer IRRs are 49.8%, 48.0% and 36.4%, not 43.9%, 38.9% and 28.4% | The cash conversion cycle was used as a revenue multiplier, which mixes denominators. The old figures were not valid results |
+| `finance/investment.py`: year 0 is month 0 only; year k is months 12(k-1)+1 to 12k | Months 0 to 11 were one bucket, so the first operating year was not discounted. Brief-case payback was 1.14 years; correct is 2.02 |
+| `finance/investment.py`: default treatment conversion is 5% x 25%, not 5% | The old default recovered every lost RFQ (36 orders) instead of the brief's 9 and returned NPV about 4 times the base case |
+| 5 new tests (3 investment, 2 stress method) | Pin the bucketing, the default case and the denominator rule |
+| README rebuilt: live-demo links, collapsible detail, Mermaid flow, role table, corrected LinkedIn URL | Recruiter can try the product without installing |
+| `.github/workflows/pages.yml` and `prototype/index.html` | Publish the three static prototypes. Needs Settings > Pages > Source: GitHub Actions |
+
 ## 5.1.0 (three-peer public-data calibration)
 | Change | Why |
 |---|---|

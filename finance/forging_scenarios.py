@@ -97,7 +97,7 @@ def public_benchmark() -> dict[str, object]:
             {"metric": "EBITDA margin", "value": "15.2% to 18.1%", "comparison": "Case quote margin: 12%; not like-for-like."},
             {"metric": "Material share of revenue", "value": "41.6% to 51.0%", "comparison": "Case sample part: 38.7% of price."},
             {"metric": "Receivable days", "value": "65 to 85 days", "comparison": "Case working-capital assumption: 45 days."},
-            {"metric": "Cash conversion cycle", "value": "86 to 136 days", "comparison": "Peer-calibrated case sensitivity: 43.9% to 28.4% IRR."},
+            {"metric": "Cash conversion cycle", "value": "75 to 105 effective days on revenue", "comparison": "Peer-calibrated case sensitivity with inventory and payables on material cost: 49.8% to 36.4% IRR."},
             {"metric": "Bharat Forge Forgings segment margin", "value": "14.0%", "comparison": "Single-company segment reference, not a price target."},
         ],
         "limits": "Three listed companies and one audited year; do not infer internal operations or apply ranges as case facts.",

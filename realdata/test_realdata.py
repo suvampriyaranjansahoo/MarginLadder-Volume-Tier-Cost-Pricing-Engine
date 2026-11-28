@@ -97,5 +97,17 @@ def test_peer_balance_sheets_and_ebitda_identity(company):
 
 def test_peer_stress_cases_are_ordered_and_include_all_three_reference_points():
     rows = bm.working_capital_stress()
-    assert [r["days"] for r in rows] == [45, 86, 98, 136]
+    assert [r["days"] for r in rows] == [45, 75, 78, 105]
     assert [r["irr"] for r in rows] == sorted((r["irr"] for r in rows), reverse=True)
+
+
+def test_stress_never_uses_the_cash_cycle_as_a_revenue_multiplier():
+    ms = bm.engine_sample_material_share()
+    # Bharat Forge: DSO 85, inventory days 195 and payable days 144 on material cost.
+    days = bm.effective_revenue_days(85, 195, 144, ms)
+    assert days == pytest.approx(85 + ms * (195 - 144))
+    assert days < 85 + 195 - 144          # the old, invalid substitution gave 136
+
+
+def test_effective_days_collapse_to_dso_when_inventory_and_payables_offset():
+    assert bm.effective_revenue_days(60, 90, 90, 0.5) == 60

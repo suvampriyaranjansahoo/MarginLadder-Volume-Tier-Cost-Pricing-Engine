@@ -32,7 +32,7 @@
 | UAT scripts exist | `docs/ba/uat_scripts.md` | Built | Read; no completed UAT |
 | Bharat Forge, Sansera and Ramkrishna FY26 consolidated figures | `realdata/*_fy26.py`; audited NSE integrated filings | Sourced | P&L chains, balance sheets and EBITDA identity checks run locally; sources should still be hand tick-checked before an external claim |
 | Case assumptions are within or outside peer ranges (margin, material share, working-capital days, steel rate) | `docs/finance/real_company_benchmark.md` | Derived from Sourced data | Three listed companies, one year; range references, not a peer valuation set. Marketplace steel listings are undated and unverified |
-| 45-day case working capital is light versus 86 to 136 peer cash cycles; IRR sensitivity is 43.9% to 28.4% | `finance.full_model`, `docs/finance/real_company_benchmark.md` | Derived from Sourced data + case assumptions | Sensitivity only; peer operating models differ and no forecast is claimed |
+| 45-day case working capital is light versus peer receivable, inventory and payable days (75 to 105 effective days on revenue, inventory and payables on material cost); IRR sensitivity is 49.8% to 36.4% | `finance.full_model`, `docs/finance/real_company_benchmark.md` | Derived from Sourced data + case assumptions | Sensitivity only; peer operating models differ and no forecast is claimed |
 | Share price used for the valuation lines | `realdata/bharat_forge_fy26.py` | Dated-market | ₹1,991 is the BSE close on 7 May 2026, not a current price; refresh before quoting multiples |
 | Interviews, task sessions, expert calls occurred | No completed log | Unverified | Not trusted |
 | Customer signed off or accepted product | No signed UAT | Unverified | Not trusted |
