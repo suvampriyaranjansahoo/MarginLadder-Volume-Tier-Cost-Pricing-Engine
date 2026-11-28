@@ -103,7 +103,7 @@ The forging simulator is an illustrative sensitivity tool, not a Bharat Forge co
 | Consulting Analyst | [Options, recommendation, sizing](docs/portfolio/role_paths/consulting_analyst.md) |
 | Project / Programme Manager | [Delivery, governance, critical path](docs/portfolio/role_paths/project_manager.md) |
 
-Five-minute path: [one-page brief](docs/portfolio/one_page_brief.md) → [evidence ledger](docs/portfolio/evidence_ledger.md) → [decision bridge](docs/finance/decision_bridge.md) → [model audit](docs/finance/model_audit.md) → [workflow check](docs/validation/ui_workflow_check.md).
+Five-minute path: [one-page brief](docs/portfolio/one_page_brief.md) → [evidence ledger](docs/portfolio/evidence_ledger.md) → [research-to-decision brief](docs/portfolio/research_to_decision_brief.md) → [model audit](docs/finance/model_audit.md) → [field-validation playbook](docs/portfolio/field_validation_playbook.md).
 
 ## Run it locally
 ```bash
