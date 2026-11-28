@@ -6,7 +6,7 @@
 
 [Watch the product](#interactive-decision-system) · [Read the recommendation](#investment-recommendation) · [Inspect the economics](#financial-bridge) · [Run it locally](#run-the-demo)
 
-> **Independent portfolio case.** This is a hypothetical Pune auto-components manufacturer. All RFQ, quote and operating records are synthetic or assumption-led. Bharat Forge is used only as a public FY26 range benchmark; this project is not affiliated with, deployed by, or based on internal Bharat Forge data.
+> **Independent portfolio case.** This is a hypothetical Pune auto-components manufacturer. All RFQ, quote and operating records are synthetic or assumption-led. Bharat Forge, Sansera Engineering and Ramkrishna Forgings are used only as public FY26 range references; this project is not affiliated with, deployed by, or based on internal data from any of them.
 
 ## Investment question
 
@@ -76,36 +76,17 @@ The local application turns the financial questions into inspectable operating e
 
 > The real-time forging simulator is an illustrative unit-economics sensitivity tool. It is not a Bharat Forge cost model and it does not replace the full Excel cash-flow model for NPV, IRR or cash payback.
 
-## What problem the product solves
+## Public-data calibration: three forging peers
 
-RFQ-to-quote processes often keep operational and financial information separate: estimators work in fragmented tools, approvers lack a common view of exposure, and finance receives a business case after assumptions have already become embedded in the proposed solution.
+Audited FY26 consolidated NSE filings for Bharat Forge, Sansera Engineering and Ramkrishna Forgings are used to stress-test the case—not to create the case itself.
 
-MarginLadder creates one traceable chain:
-
-```mermaid
-flowchart LR
-    A[RFQ intake] --> B[Owner, due date & workflow state]
-    B --> C[Deterministic tiered costing]
-    C --> D[Commercial approval control]
-    D --> E[Quote snapshot & audit trail]
-    E --> F[Cycle-time and capacity diagnostics]
-    F --> G[Investment scenario and decision gate]
-```
-
-This lets finance challenge the assumptions before funding scale: where delay occurs, what recovery is required, what cash is tied up and what evidence would change the decision.
-
-## Bharat Forge public-data context
-
-Bharat Forge FY26 public disclosures are used to stress-test the case—not to create the case itself.
-
-| Public FY26 reference | How it is used |
+| Derived peer range | How it is used |
 |---|---|
-| 17.4% EBITDA margin / 14.0% Forgings segment margin | Range context for the hypothetical 12% quote-margin assumption; not like-for-like |
-| 45.1% material share of revenue | Context for material sensitivity and the forging-economics view |
-| 85 receivable days / 136-day cash conversion cycle | Tests whether the case's 45-day working-capital input is too optimistic |
+| 15.2% to 18.1% EBITDA margin | Range context for the hypothetical 12% quote-margin assumption; not like-for-like |
+| 41.6% to 51.0% material share of revenue | Context for material sensitivity and the forging-economics view |
+| 86 to 136 cash-conversion-cycle days | Tests whether the case's 45-day working-capital input is too optimistic |
 
-The stress test shows the direction of risk: when the working-capital assumption moves from 45 days to the public reference points, the modelled 3-year IRR falls from **75.8%** to **44.4%** at 85 days and **28.4%** at 136 days. That is a sensitivity, not a forecast. Read the source and limits in [the public-data benchmark note](docs/finance/real_company_benchmark.md).
-
+The stress test shows the direction of risk: when the working-capital assumption moves from 45 days to peer cash cycles, modelled 3-year IRR falls from **75.8%** to **43.9%** at 86 days, **38.9%** at 98 days and **28.4%** at 136 days. That is a sensitivity, not a forecast. Read the source, reconciliation choices and limits in [the public-data benchmark note](docs/finance/real_company_benchmark.md), [reconciliation log](docs/finance/data_reconciliation_log.md) and formula-driven [peer workbook](model/MarginLadder_peer_benchmark_extension.xlsx).
 ## Decision gates and downside controls
 
 The recommendation changes only when evidence changes.
@@ -117,7 +98,6 @@ The recommendation changes only when evidence changes.
 | Capacity | If spare capacity is below the 46% break-even fit | Re-run economics for displacement before scale |
 | Realised lift | If pilot win-back is below 10% after six months | Do not fund the next release |
 | Commercial control | If pricing exceptions rise | Stop and correct pricing parity before expansion |
-
 ## Run the demo
 
 ```bash
@@ -126,33 +106,14 @@ uvicorn application.server:app --reload
 ```
 
 Open [http://127.0.0.1:8000](http://127.0.0.1:8000). No account is required; the local database is seeded with fictional RFQs. Start in the RFQ workspace, calculate a quote, inspect the audit trail, then use the forging-economics and business-case panels to challenge the investment case.
-
 ## Quality and traceability
 
-| Evidence type | Where to inspect it |
-|---|---|
-| Financial model and reconciliation | `model/MarginLadder_Monthly_FP&A_Model.xlsx`, [model audit](docs/finance/model_audit.md), `python -m finance.reconcile` |
-| Decision logic and assumptions | [investment memo](docs/portfolio/Investment_Memo.md) and [financial decision bridge](docs/finance/decision_bridge.md) |
-| Public-company benchmark method | [Bharat Forge benchmark note](docs/finance/real_company_benchmark.md) |
-| Workflow behaviour and limits | [UI workflow check](docs/validation/ui_workflow_check.md) |
-| Claim classification | [evidence ledger](docs/portfolio/evidence_ledger.md) |
-
-```bash
-pytest
-python -m finance.reconcile
-python -m realdata.benchmark
-python scripts/check_consistency.py
-python scripts/portfolio_release_audit.py
-```
-
-The financial reconciliation currently matches **64 of 64** checked workbook cells. Every output is labelled as public benchmark data, synthetic demo data, an assumption, or derived arithmetic.
+The financial reconciliation matches **64 of 64** checked workbook cells. Run `pytest`, `python -m finance.reconcile`, `python -m realdata.benchmark`, `python scripts/check_consistency.py` and `python scripts/portfolio_release_audit.py`. Inspect the [model audit](docs/finance/model_audit.md), [investment memo](docs/portfolio/Investment_Memo.md), [financial decision bridge](docs/finance/decision_bridge.md), [benchmark](docs/finance/real_company_benchmark.md), [reconciliation log](docs/finance/data_reconciliation_log.md), [workflow validation](docs/validation/ui_workflow_check.md) and [evidence ledger](docs/portfolio/evidence_ledger.md).
 
 ## Scope boundary
 
 This project demonstrates a working local MVP and a finance-led investment case. It does **not** claim real customer data, **no production users**, **no real customer interviews**, production deployment, user adoption, realised savings, ERP integration, internal Bharat Forge information, or production-grade identity controls.
 
 The next valuable step is to capture observed stage timestamps, loss reasons and rate ownership from a real pilot, then re-run the case against measured—not assumed—drivers. See the [validation plan](docs/portfolio/validation_plan.md).
-
 ---
-
 Built by **Suvam Priyaranjan Sahoo** · [GitHub](https://github.com/suvampriyaranjansahoo) · [LinkedIn](https://linkedin.com/in/suvampriyaranjansahoo-18b7412bb) · [Portfolio](https://suvampriyaranjansahooportfolio.vercel.app)
