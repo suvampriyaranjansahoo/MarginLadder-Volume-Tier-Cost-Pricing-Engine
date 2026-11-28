@@ -13,14 +13,14 @@ Replaces `docs/archive/requirements_traceability_v2.md` (kept for history). Test
 | FR-06 | ₹25 lakh approval rule [Brief] | US-07 | BR-11 to BR-13 | UC-03 | `needs_sales_head`, `decide_quote` | `test_large_quote_requires_sales_approval`, `test_estimator_cannot_approve`; engine T21, T22 | UAT-04, UAT-06 | Built; GST basis open (BR-12) |
 | FR-07 | Send-back with a reason | US-07 | BR-14, BR-15 | UC-04 | `decide_quote` | `test_send_back_requires_reason_and_returns_to_costing`, `test_quote_versions_increment_after_send_back` | UAT-07, UAT-08 | Built |
 | FR-08 | Only approved quotes go out | US-09 | BR-16 | UC-05 | `send_quote` | `test_sales_head_can_approve_and_quote_can_be_sent` | UAT-10 | Built |
-| FR-09 | Audit trail [Brief: audit log] | US-11 | BR-17 | all | `_audit` | `test_audit_trail_captures_approval_lifecycle`, `test_login_and_failure_are_audited` | UAT-09 | Built |
-| FR-10 | Printable quote | US-09 | | UC-05 | `render_quote_html` | `test_print_view_requires_sign_in_and_escapes_html` | UAT-10 | Built; no signed PDF |
-| FR-11 | Named users with roles [Brief: named users] | US-11 | BR-18 to BR-20 | UC-07 | `auth.py`, `authenticate`, `current_user` | `test_login_returns_working_session_and_logout_ends_it`, `test_lockout_after_five_failures_blocks_even_the_right_password`, `test_token_is_not_stored_in_clear` | UAT-01, UAT-02 | Built at demo grade; no MFA, no reset |
+| FR-09 | Audit trail [Brief: audit log] | US-11 | BR-17 | all | `_audit` | `test_audit_trail_captures_approval_lifecycle` | UAT-09 | Built |
+| FR-10 | Printable quote | US-09 | | UC-05 | `render_quote_html` | `test_print_view_uses_demo_role_and_escapes_html` | UAT-10 | Built; no signed PDF |
+| FR-11 | Demo role selector for local workflow walkthroughs | US-11 | BR-18 to BR-20 | UC-07 | `current_user` | `test_health_and_workspace_api_are_available_without_sign_in`, `test_role_comes_from_the_demo_header_not_the_request_body` | UAT-01, UAT-02 | Built as a presentation control; not production identity |
 | FR-12 | Live KPIs from events | US-01 | BR-23 | | `kpis` | `test_kpis_use_working_days_and_report_missing_rate`, `test_approval_wait_pairs_request_and_decision` | | Built |
 | FR-13 | Real baseline replaces the simulated log | US-01 | BR-21 to BR-25 | UC-06 | `import_trace`, `tracekit.analyze` | `test_trace_import_and_summary`, `test_trace_import_is_all_or_nothing` | UAT-12 | Built; waits for real data |
 | FR-14 | Honest evidence labels | | | | UI notices, `numbers.json` | `test_dashboard_distinguishes_application_data_and_simulation` | | Built |
 | NFR-01 | Data survives upgrades | | | | `MIGRATIONS` | `test_v2_database_upgrades_without_losing_data`, `test_migrations_run_once` | | Built |
-| NFR-02 | No secrets in the repo or the database | | BR-17 | | `auth.py`, `.gitignore` | `test_password_hash_is_salted_and_verifies`, `test_token_is_not_stored_in_clear` | | Built |
+| NFR-02 | No credentials are required in the local demo path | | BR-19 | | `current_user` | `test_health_and_workspace_api_are_available_without_sign_in` | UAT-01 | Built; production identity is not built |
 | NFR-03 | A page of the register loads in one query | | | | `list_rfqs` | `test_listing_includes_latest_quote_without_extra_queries` | | Built |
 | NFR-04 | Numbers in documents match the models | | | | `numbers.json`, `finance/reconcile.py` | `test_every_python_cell_matches_the_excel_workbook` | | Built |
 | AT-01 | Parity with Company A's Excel on 20 parts [Brief] | US-12 | | | | | | **Open: needs Company A's signed-off rates** |

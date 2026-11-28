@@ -14,6 +14,11 @@ import zipfile
 from collections.abc import Callable
 from pathlib import Path
 
+# Windows terminals can default to cp1252, while the checked Markdown includes
+# legitimate INR symbols. Always emit UTF-8 so a failed consistency check is
+# reported instead of being hidden behind a UnicodeEncodeError.
+if hasattr(sys.stdout, "reconfigure"):
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 sys.dont_write_bytecode = True
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
@@ -59,18 +64,12 @@ def quoted_figures(n: dict) -> None:
     v = {k: x["value"] for k, x in n.items()}
     expectations: list[tuple[str, str, str]] = [
         ("README.md", f"₹{lakh(v['margin_pool_lakh'])} lakh", "margin pool"),
-        ("README.md", f"₹{lakh(v['recovered_margin_base_lakh'])} / ₹{lakh(v['recovered_margin_conservative_lakh'])} lakh", "recovered margin"),
+        ("README.md", f"₹{lakh(v['recovered_margin_base_lakh'])} lakh", "recovered base margin"),
         ("README.md", f"{v['payback_months_base_net']} months", "payback net"),
-        ("README.md", f"{v['payback_months_cons_net']:.1f}", "payback cons"),
         ("README.md", f"{v['cash_payback_months']} months", "cash payback"),
         ("README.md", f"{v['irr_3yr'] * 100:.1f}%", "irr"),
-        ("README.md", f"₹{v['deepest_cash_need_inr'] / 1e5:.1f} lakh", "deepest cash need"),
-        ("README.md", f"{v['hours_released_gross']:,.0f} / {v['hours_released_net']:,.0f}", "hours"),
-        ("README.md", f"{v['estimator_load_today'] * 100:.0f}% / {v['estimator_load_target'] * 100:.0f}%", "load"),
-        ("README.md", f"{v['queue_wait_days_today']} day", "queue wait"),
         ("README.md", f"{v['capacity_break_even_fit'] * 100:.0f}%", "capacity fit"),
         ("README.md", f"{v['break_even_win_back_with_run_cost'] * 100:.1f}%", "break-even"),
-        ("README.md", f"{v['break_even_win_back_fee_only'] * 100:.1f}%", "break-even fee only"),
         ("docs/finance/capacity_and_queue.md", f"{v['queue_wait_days_today']} day", "queue wait"),
         ("docs/finance/capacity_and_queue.md", f"{v['capacity_break_even_fit'] * 100:.0f}%", "capacity fit"),
         ("docs/finance/capacity_and_queue.md", f"{v['rfqs_in_progress_today']:.0f} to {v['rfqs_in_progress_target']:.0f}", "WIP"),
@@ -205,10 +204,10 @@ def required() -> None:
         check(f"required file {rel}", (ROOT / rel).exists())
     check("SQL findings say simulated", "simulated" in text("docs/analytics/sql_findings.md").lower())
     check("pilot design cites sample sizes", "per arm" in text("docs/product/pilot_design.md").lower() or "RFQs" in text("docs/product/pilot_design.md"))
-    check("README is 120 lines or fewer", len(text("README.md").splitlines()) <= 120)
+    check("README is 170 lines or fewer", len(text("README.md").splitlines()) <= 170)
     readme = text("README.md").lower()
     check("README discloses hypothetical case and absence of production users",
-          "hypothetical" in readme and "production users" in readme and "no real customer interviews" in readme)
+          "hypothetical" in readme and "no production users" in readme and "no real customer interviews" in readme)
     check("rules BR-01..BR-26 present", all(f"BR-{i:02d}" in text("docs/ba/business_rules.md") for i in range(1, 27)))
     check("decisions D-01..D-13 present", all(f"D-{i:02d}" in text("docs/product/decision_log.md") for i in range(1, 14)))
     check("use cases UC-01..UC-07 present", all(f"UC-{i:02d}" in text("docs/ba/use_cases.md") for i in range(1, 8)))

@@ -37,15 +37,16 @@ Single source of truth for figures: `numbers.json` (`scripts/build_numbers.py`)
 
 Quote snapshots retain the quote date, formula version, line inputs, three volume tiers, cost lines and rate versions. A changed rate in the original rate master does not rewrite a saved JSON snapshot. The current MVP assumes the selected annual volume applies equally to every line and sums line prices into a per-set price; customer BOM ratios and independent per-line quantities are future model enhancements.
 
-## 3. API surface (v3.1.0)
+## 3. API surface (local portfolio demo)
 
-Public: `GET /`, `GET /api/health`, `POST /api/login`. Everything else needs `Authorization: Bearer <token>`.
+The local application has no sign-in. API requests use the optional `X-Demo-Role` header to select a demonstration path; it is not an identity or security boundary.
 
 | Method | Endpoint | Purpose |
 |---|---|---|
-| POST | `/api/logout`, GET `/api/me` | End a session; who am I |
+| GET | `/api/me` | Return the selected local demonstration role |
 | GET | `/api/dashboard`, `/api/kpis` | Counts (SQL, not capped) and live KPIs from audit events in working days |
 | GET | `/api/finance-case` | Tagged base case, sensitivity, net capacity and cash view |
+| GET / POST | `/api/sector-benchmark`, `/api/forging-scenario` | Public FY26 range reference; illustrative forging-economics sensitivity |
 | GET | `/api/analysis` | Queue model and capacity fit |
 | GET / POST | `/api/rfqs` | Register with search, status, `limit`, `offset`, `X-Total-Count`; create |
 | GET / PATCH | `/api/rfqs/{id}` | Read; update owner, due date, status |
@@ -56,13 +57,12 @@ Public: `GET /`, `GET /api/health`, `POST /api/login`. Everything else needs `Au
 | POST / GET | `/api/trace/import`, `/api/trace/summary` | Week-1 timestamp import (all or nothing), stage summary |
 | GET | `/api/audit` | Audit events |
 
-## 4. Identity and role gates
+## 4. Demo paths and production identity gap
 
-- Sign-in uses scrypt password hashes. Session tokens are random, stored only as SHA-256 hashes, and last 8 hours. Five failed sign-ins in 15 minutes lock the user. A wrong user and a wrong password give the same error.
-- The role comes from the session on the server. Request bodies carry no role or actor, so a client cannot claim one.
+- The header selects a Demo role. The same value is sent in `X-Demo-Role` and is used to demonstrate estimator, approver and plant-head paths.
+- A request body cannot claim a different role, but the header is user-controlled. This is intentional for a sign-in-free local walkthrough and is not access control.
 - Estimator and Estimation Head: create RFQs, move work through permitted stages, calculate quotes. Only the Estimation Head imports a trace.
 - Plant Head clears a routing review. Sales Head and Deputy approve or send back. Approved quotes can be sent by the estimators or the approvers.
-- Demo credentials are generated lazily on the first service-backed API request into a gitignored file. Never commit them.
 
 ## 5. Local data storage
 
@@ -72,8 +72,7 @@ SQLite is used so the project can run with a small local setup. Schema changes a
 
 Before any customer or company information is used, implement and test:
 
-- Lockout is per username. Anyone who knows a username can lock that user out for 15 minutes. Acceptable on a laptop, not on a network. Add per-address limits and alerts.
-- SSO and a managed identity provider. v3 has local sign-in only, with no password reset, no MFA and no per-customer tenancy.
+- SSO or a managed identity provider, plus server-enforced role and tenant authorisation. The local build intentionally provides none of these controls.
 - Server-enforced customer and plant tenancy, row-level authorisation and least privilege.
 - HTTPS, secure secret management, CSRF protections where cookie auth is used, security headers and rate limiting.
 - Encrypted file/object storage, malware scanning, access logging, retention and deletion controls for drawings.
@@ -81,4 +80,4 @@ Before any customer or company information is used, implement and test:
 - ERP / rate-master source-of-truth and signed rate approval.
 - A security review and privacy / NDA review before external exposure.
 
-The current local MVP accepts no file uploads, has local sign-in only, does not call an AI model and does not connect to ERP / CRM. It should run only on a developer machine or a trusted local demo environment.
+The current local MVP accepts no file uploads, has no production identity, does not call an AI model and does not connect to ERP / CRM. It should run only on a developer machine or a trusted local demo environment.

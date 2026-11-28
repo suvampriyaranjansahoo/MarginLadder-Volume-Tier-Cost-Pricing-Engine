@@ -18,14 +18,14 @@ The table follows `docs/requirements_traceability_v3.md` and adds the screen. Ru
 | FR-06 | ₹25 lakh approval rule [Brief] | BR-11 to BR-13; BR-26 (approval wait budget, measured by the FR-12 KPI) | `test_large_quote_requires_sales_approval`, `test_estimator_cannot_approve`; engine T21, T22 | UAT-04, UAT-06 | RFQ detail (approval card) | Built; GST basis open (BR-12) |
 | FR-07 | Send-back with a reason | BR-14, BR-15 | `test_send_back_requires_reason_and_returns_to_costing`, `test_quote_versions_increment_after_send_back` | UAT-07, UAT-08 | RFQ detail (send-back with reason) | Built |
 | FR-08 | Only approved quotes go out | BR-16 | `test_sales_head_can_approve_and_quote_can_be_sent` | UAT-10 | RFQ detail (mark as sent) | Built |
-| FR-09 | Audit trail [Brief: audit log] | BR-17 | `test_audit_trail_captures_approval_lifecycle`, `test_login_and_failure_are_audited` | UAT-09 | Activity and audit trail | Built |
-| FR-10 | Printable quote | none | `test_print_view_requires_sign_in_and_escapes_html` | UAT-10 | Print view of the quote | Built; no signed PDF |
-| FR-11 | Named users with roles [Brief: named users] | BR-18 to BR-20 | `test_login_returns_working_session_and_logout_ends_it`, `test_lockout_after_five_failures_blocks_even_the_right_password`, `test_token_is_not_stored_in_clear` | UAT-01, UAT-02 | Sign in | Built at demo grade; no MFA, no reset |
+| FR-09 | Audit trail [Brief: audit log] | BR-17 | `test_audit_trail_captures_approval_lifecycle` | UAT-09 | Activity and audit trail | Built |
+| FR-10 | Printable quote | none | `test_print_view_uses_demo_role_and_escapes_html` | UAT-10 | Print view of the quote | Built; no signed PDF |
+| FR-11 | Demo role selector for local workflow walkthroughs | BR-18 to BR-20 | `test_health_and_workspace_api_are_available_without_sign_in`, `test_role_comes_from_the_demo_header_not_the_request_body` | UAT-01, UAT-02 | Demo role selector | Built as a presentation control; not production identity |
 | FR-12 | Live KPIs from events | BR-23; BR-26 (reported, not enforced) | `test_kpis_use_working_days_and_report_missing_rate`, `test_approval_wait_pairs_request_and_decision` | none | Live KPIs panel | Built |
 | FR-13 | Real baseline replaces the simulated log | BR-21 to BR-25 | `test_trace_import_and_summary`, `test_trace_import_is_all_or_nothing` | UAT-12 | Week-1 trace import panel | Built; waits for real data |
 | FR-14 | Honest evidence labels | none | `test_dashboard_distinguishes_application_data_and_simulation` | none | Notices on dashboard and print view | Built |
 | NFR-01 | Data survives upgrades | none | `test_v2_database_upgrades_without_losing_data`, `test_migrations_run_once` | none | None (start-up migration) | Built |
-| NFR-02 | No secrets in the repo or the database | BR-17 | `test_password_hash_is_salted_and_verifies`, `test_token_is_not_stored_in_clear` | none | None (storage rule) | Built |
+| NFR-02 | No credentials are required in the local demo path | BR-19 | `test_health_and_workspace_api_are_available_without_sign_in` | UAT-01 | None (local demo path) | Built; production identity is not built |
 | NFR-03 | A page of the register loads in one query | none | `test_listing_includes_latest_quote_without_extra_queries` | none | RFQ register | Built |
 | NFR-04 | Numbers in documents match the models | none | `test_every_python_cell_matches_the_excel_workbook` | none | None (document check script) | Built |
 | AT-01 | Parity with Company A's Excel on 20 parts [Brief] | none | none | none | None yet | **Open: needs Company A's signed-off rates** |

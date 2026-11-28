@@ -2,17 +2,16 @@
 
 Needs `pip install playwright && playwright install chromium` (not in requirements.txt) and a running server:
 
-    uvicorn application.server:app            # first run writes application/data/demo_credentials.txt
+    uvicorn application.server:app
     python scripts/e2e_ui_check.py            # or: python scripts/e2e_ui_check.py http://127.0.0.1:8000
 
-It signs in as each role and runs: create RFQ, start costing, cost 3 volume tiers, send back, re-cost, approve, send, print,
-trace import, a refused action and a wrong password, plus API-level tier price assertions
+It opens the sign-in-free demo, switches its demo-role selector and runs: create RFQ, start costing, cost 3 volume tiers,
+send back, re-cost, approve, send, print, trace import, a refused action and API-level tier price assertions
 (117.33 / 116.51 / 115.77 on rate date 2026-11-05). It creates one RFQ ("Test Customer Ltd") in the local demo database.
-Exit code is 1 if any step fails. Evidence status: written and run against a Starlette stand-in that mirrors the route
-glue of application/server.py (FastAPI could not be installed in the authoring environment); not yet run against uvicorn.
+Exit code is 1 if any step fails. Evidence status: updated for the sign-in-free FastAPI workspace;
+run it against uvicorn before claiming current browser-regression evidence.
 """
 
-import re
 import sys
 from datetime import date, timedelta
 from decimal import Decimal
@@ -22,12 +21,6 @@ from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
 BASE = sys.argv[1] if len(sys.argv) > 1 else "http://127.0.0.1:8000"
-CRED_FILE = ROOT / "application" / "data" / "demo_credentials.txt"
-creds = {}
-for line in CRED_FILE.read_text(encoding="utf-8").splitlines():
-    m = re.match(r"^([a-z_]+): (\S+)$", line)
-    if m:
-        creds[m.group(1)] = m.group(2)
 TRACE_TEMPLATE = ROOT / "tracekit" / "rfq_trace_template.csv"
 results: list[tuple[str, bool, object]] = []
 
@@ -46,20 +39,10 @@ with sync_playwright() as p:
     pg.on("response", lambda r: bad.append(f"{r.status} {r.request.method} {r.url}") if r.status >= 400 else None)
     pg.on("dialog", lambda d: d.accept("Needs a lower margin; please recheck the setup time."))
 
-    def logout():
-        pg.click("#logoutBtn")
-        pg.wait_for_selector("#loginWrap.open")
-        pg.wait_for_function("sessionStorage.getItem('ml_token')===null")
-
-    def login(role):
-        pg.goto(BASE)
-        pg.wait_for_selector("#loginForm")
-        pg.fill("#loginForm [name=username]", role)
-        pg.fill("#loginForm [name=password]", creds[role])
-        pg.click("#loginForm button[type=submit]")
-        pg.wait_for_function("document.getElementById('loginWrap').classList.contains('open')===false")
+    def select_role(role):
+        pg.select_option("#demoRole", role)
         pg.wait_for_function(
-            "document.getElementById('whoami').textContent.trim()!=='–' && document.querySelectorAll('#rfqList .rfq-item').length>0 && document.querySelectorAll('#detailPanel .panel-body').length>0"
+            "document.querySelectorAll('#rfqList .rfq-item').length>0 && document.querySelectorAll('#detailPanel .panel-body').length>0"
         )
 
     def open_rfq():
@@ -68,16 +51,10 @@ with sync_playwright() as p:
             "document.getElementById('detailPanel').innerText.includes('Test Customer Ltd') && document.getElementById('detailPanel').innerText.includes('UI test record')"
         )
 
-    # wrong password
     pg.goto(BASE)
-    pg.wait_for_selector("#loginForm")
-    pg.fill("#loginForm [name=username]", "estimator")
-    pg.fill("#loginForm [name=password]", "wrongpassword!")
-    pg.click("#loginForm button[type=submit]")
-    pg.wait_for_function("document.getElementById('loginErr').textContent.length>0")
-    ok("Wrong password shows an error", True, pg.inner_text("#loginErr"))
-    login("estimator")
-    ok("Signed-in user shown", "Estimator" in pg.inner_text("#whoami"), pg.inner_text("#whoami"))
+    pg.wait_for_function("document.querySelectorAll('#rfqList .rfq-item').length>0")
+    ok("Workspace opens without sign-in", True)
+    ok("Estimator is the default demo role", pg.input_value("#demoRole") == "estimator")
     ok("Metric cards rendered (5)", pg.locator("#metricGrid .metric").count() == 5)
     ok("Finance case panel has content", len(pg.inner_text("#financeBody")) > 100, pg.inner_text("#financeBody")[:80].replace("\n", " "))
     ok("KPI panel has content", len(pg.inner_text("#kpiBody")) > 50)
@@ -140,8 +117,8 @@ with sync_playwright() as p:
         pg.locator(".tier").count() == 3,
         pg.inner_text(".tier >> nth=1").replace("\n", " | "),
     )
-    # API-level price assertions with a fixed rate date, through HTTP with the signed-in user's bearer token
-    hdr = {"Authorization": "Bearer " + str(pg.evaluate("sessionStorage.getItem('ml_token')"))}
+    # API-level price assertions with the selected demo role and a fixed rate date.
+    hdr = {"X-Demo-Role": "estimator"}
     due = (date.today() + timedelta(days=5)).isoformat()
     api_rfq = ctx.request.post(
         BASE + "/api/rfqs",
@@ -163,11 +140,8 @@ with sync_playwright() as p:
         pending,
         next((ln for ln in status_txt.split("\n") if "Quote v" in ln), ""),
     )
-    # approval flow as sales head
-    logout()
-    pg.wait_for_selector("#loginWrap.open")
-    ok("Sign out shows login", True)
-    login("sales_head")
+    # approval flow as Sales Head
+    select_role("sales_head")
     open_rfq()
     if pg.locator("#sendBackBtn").count():
         pg.click("#sendBackBtn")
@@ -176,15 +150,13 @@ with sync_playwright() as p:
             "Send back with reason works (prompt)",
             "sent back" in pg.inner_text("#detailPanel").lower() or "Sent back" in pg.inner_text("#detailPanel"),
         )
-        logout()
-        login("estimator")
+        select_role("estimator")
         open_rfq()
         pg.wait_for_selector("#costQuoteBtn")
         pg.click("#costQuoteBtn")
         pg.click("#runCostBtn")
         pg.wait_for_selector(".tier-grid")
-        logout()
-        login("sales_head")
+        select_role("sales_head")
         open_rfq()
     if pg.locator("#approveBtn").count():
         pg.click("#approveBtn")
@@ -192,8 +164,7 @@ with sync_playwright() as p:
         ok("Sales head approves", True)
     else:
         ok("Sales head sees Approve button (approval required)", False, "no approve button; annual value may be under threshold")
-    logout()
-    login("estimator")
+    select_role("estimator")
     open_rfq()
     if pg.locator("#sendQuoteBtn").count():
         pg.click("#sendQuoteBtn")
@@ -220,8 +191,7 @@ with sync_playwright() as p:
     ok("Audit trail records workflow events", "quote" in pg.inner_text("#auditList").lower())
     # trace section hidden for estimator, visible for estimation_head
     ok("Trace import hidden for estimator", not pg.locator("#traceSection").is_visible())
-    logout()
-    login("estimation_head")
+    select_role("estimation_head")
     ok("Trace import visible for estimation head", pg.locator("#traceSection").is_visible())
     pg.click("#traceImportBtn")
     pg.wait_for_timeout(500)
@@ -231,8 +201,7 @@ with sync_playwright() as p:
     pg.wait_for_timeout(1200)
     ok("Trace import of the template gives a clear result", len(pg.inner_text("#traceBody")) > 5, pg.inner_text("#traceBody")[:160])
     # a role without permission
-    logout()
-    login("sales_head")
+    select_role("sales_head")
     pg.click("#newRfqBtn")
     pg.fill("#newRfqForm [name=customer]", "X")
     pg.fill("#newRfqForm [name=part_description]", "Y")
@@ -243,7 +212,7 @@ with sync_playwright() as p:
     b.close()
 for n, c, note in results:
     print(("PASS " if c else "FAIL ") + n + (f"  [{note}]" if note else ""))
-print("\nconsole/page errors (401/403 are expected from the wrong-password and refused-action steps):", errors)
+print("\nconsole/page errors (the refused-action 403 is expected):", errors)
 print("HTTP >=400 responses:", bad)
 
 failed = [r for r in results if not r[1]]

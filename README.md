@@ -50,6 +50,7 @@ The base case links operations to investment economics without treating an oppor
 | Operating payback | 4.9 months | Useful for operating economics; do not call it cash payback |
 | Cash payback | 23.6 months | Includes tax and working-capital assumptions |
 | 3-year IRR | 75.8% | Includes working-capital release; must be stress-tested |
+| 3-year IRR without working-capital release | 43.0% | Shows that the return is sensitive to cash-release timing |
 | Break-even win-back | 11.6% | The required threshold, including one year of run cost |
 
 The model deliberately separates released estimator capacity from cash savings. Hours become cash only if cost is removed or the organisation converts the capacity into profitable additional work.
@@ -148,7 +149,7 @@ The financial reconciliation currently matches **64 of 64** checked workbook cel
 
 ## Scope boundary
 
-This project demonstrates a working local MVP and a finance-led investment case. It does **not** claim real customer data, production deployment, user adoption, realised savings, ERP integration, internal Bharat Forge information, or production-grade identity controls.
+This project demonstrates a working local MVP and a finance-led investment case. It does **not** claim real customer data, **no production users**, **no real customer interviews**, production deployment, user adoption, realised savings, ERP integration, internal Bharat Forge information, or production-grade identity controls.
 
 The next valuable step is to capture observed stage timestamps, loss reasons and rate ownership from a real pilot, then re-run the case against measured—not assumed—drivers. See the [validation plan](docs/portfolio/validation_plan.md).
 

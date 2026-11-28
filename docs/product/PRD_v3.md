@@ -34,7 +34,7 @@ Definitions: `docs/ba/KPI_dictionary.md`. Live KPIs in the app come from audit e
 | Release | Contents | Gate |
 |---|---|---|
 | Week 1 | Trace of 10 recent RFQs; three user calls; plant capacity answer | Week-1 check: costing share and capacity |
-| Early Release (Weeks 2 to 3) | Register, clock, one-screen approval, sign-in, audit. No file upload in this MVP | Gate 2: second payment |
+| Early Release (Weeks 2 to 3) | Register, clock, one-screen approval, demo-role walkthrough and audit. No file upload in this MVP | Gate 2: second payment |
 | Gate 3 (day 25) | Decides the full build on the trace, lost-RFQ coding (condition A) and plant capacity (condition B) | Costing 40% or less, A and B met |
 | Release 1 (Weeks 4 to 7) | Costing screen on the fixed engine, quote snapshots, print. Parity on 20 parts must pass before the pilot | Parity signed |
 | Pilot (from day 30, 6 weeks or more) | Measure Early Release against the baseline | Rules in `pilot_design.md` decide Release 2 |
