@@ -8,6 +8,10 @@
 
 > **Independent portfolio case.** MarginLadder is a hypothetical Pune auto-components manufacturer scenario. Bharat Forge is referenced only through its public FY26 disclosures as a range check. This is not an affiliated, internal, deployed, or production system.
 
+| Turnaround control | Commercial discipline | Decision confidence |
+|---|---|---|
+| See every RFQ, owner, due date and bottleneck | Create repeatable tiered quotes with visible approvals | Stress assumptions before funding automation |
+
 ## Watch the dashboard
 
 The application opens directly with no login. This dashboard walkthrough shows the RFQ control centre, decision views and operational outputs in action.
@@ -34,6 +38,22 @@ The application opens directly with no login. This dashboard walkthrough shows t
 | **Forging economics simulator** | Change steel cost, yield, cycle time, energy, utilisation and working-capital days live |
 | **Sector benchmark** | Clearly sourced Bharat Forge FY26 public-data context, separate from synthetic case data |
 | **Operational diagnostics** | Cycle-time baseline, application KPIs, queue model and capacity sensitivity |
+
+## One workflow. One decision trail.
+
+```mermaid
+flowchart LR
+    A[RFQ received] --> B[Visible owner, status & due date]
+    B --> C[Deterministic tiered costing]
+    C --> D{Approval threshold}
+    D -->|Within threshold| E[Quote ready]
+    D -->|Above threshold| F[Commercial approval]
+    F --> E
+    E --> G[Quote snapshot & audit trail]
+    G --> H[KPIs, queue diagnostics & investment scenario]
+```
+
+The point is not to automate every decision. It is to make each hand-off, price and assumption visible enough to test before scaling.
 
 ## The decision
 
@@ -62,14 +82,17 @@ uvicorn application.server:app --reload
 
 Open [http://127.0.0.1:8000](http://127.0.0.1:8000). No account or password is required. The app creates a local SQLite database with fictional RFQs on first use.
 
-### A quick product tour
+### Try these interactions
 
-1. Review the RFQ control centre, status cards and queue of work.
-2. Open an RFQ, calculate three volume prices, then inspect the saved quote snapshot.
-3. Change the **Demo role** to demonstrate the approval and routing paths.
-4. Adjust a driver in the **Forging economics simulator** and see contribution and working-capital exposure update.
-5. Review the Bharat Forge FY26 public benchmark alongside—not inside—the synthetic case.
-6. Open the [original finance dashboard](http://127.0.0.1:8000/prototype/business_dashboard.html) for an additional interactive view.
+| In the app | What changes | Why it matters |
+|---|---|---|
+| Open an RFQ and calculate three volumes | Unit price, annual value and quote snapshot are reproduced | Demonstrates commercial costing, not a static mock-up |
+| Change the **Demo role** | Approval and routing actions appear for the selected demonstration path | Makes workflow controls tangible without requiring a login |
+| Change steel price or forging yield | Unit contribution, annual contribution and working-capital exposure recalculate | Tests whether the case survives an input shock |
+| Inspect the audit trail | RFQ, quote and decision events remain visible | Shows traceability behind operational claims |
+| Compare with the public benchmark | Sector reference stays separate from the hypothetical case | Prevents a plausible benchmark being presented as client data |
+
+For an additional interactive view, open the [original finance dashboard](http://127.0.0.1:8000/prototype/business_dashboard.html).
 
 ## How the product is built
 
@@ -112,6 +135,13 @@ python scripts/portfolio_release_audit.py
 ```
 
 The financial reconciliation currently matches 64 of 64 checked workbook cells. See the [evidence ledger](docs/portfolio/evidence_ledger.md), [model audit](docs/finance/model_audit.md), [UI workflow check](docs/validation/ui_workflow_check.md), and [forging simulator methodology](docs/finance/forging_economics_simulator.md) for the underlying evidence and boundaries.
+
+<details>
+<summary><strong>What this project deliberately does not claim</strong></summary>
+
+It does not claim production deployment, customer adoption, realised savings, validated cycle-time improvement, internal Bharat Forge data, ERP integration, or production-grade identity management. The project demonstrates a working local MVP, explicit financial scenarios and a validation-ready operating model.
+
+</details>
 
 ## Repository map
 
