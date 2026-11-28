@@ -104,13 +104,13 @@ def effective_revenue_days(dso: float, dio: float, dpo: float, material_share: f
     return dso + material_share * (dio - dpo)
 
 
-def working_capital_stress() -> list[dict[str, float | None]]:
+def working_capital_stress() -> list[dict[str, float | str | None]]:
     """Re-run the case with each peer's receivable, inventory and payable days on the right denominators.
 
     Not a forecast for any peer. Inventory and payables are assumed to scale with the case's own material share.
     """
     ms = engine_sample_material_share()
-    rows: list[dict[str, float | None]] = [{"case": "Case assumption", "days": 45, "dso": None, "dio": None, "dpo": None}]
+    rows: list[dict[str, float | str | None]] = [{"case": "Case assumption", "days": 45, "dso": None, "dio": None, "dpo": None}]
     for label, company in (("Ramkrishna", rk), ("Sansera", se), ("Bharat Forge", bf)):
         m = metrics(company)
         days = round(effective_revenue_days(m["dso_days"], m["dio_days"], m["dpo_days"], ms))
@@ -123,7 +123,7 @@ def working_capital_stress() -> list[dict[str, float | None]]:
     return rows
 
 
-def _wc_row(r: dict[str, float | None]) -> str:
+def _wc_row(r: dict[str, float | str | None]) -> str:
     comps = "-" if r["dso"] is None else f"{r['dso']:.0f} / {r['dio']:.0f} / {r['dpo']:.0f}"
     irr_text = "n/a" if r["irr"] is None else f"{r['irr'] * 100:.1f}%"
     pay = "not within 3 years" if r["payback_years"] is None else f"{r['payback_years']:.2f}"
