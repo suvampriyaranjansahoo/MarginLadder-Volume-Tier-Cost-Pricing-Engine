@@ -1,5 +1,14 @@
 # Change log
 
+## 5.1.0 (three-peer public-data calibration)
+| Change | Why |
+|---|---|
+| Added Sansera Engineering and Ramkrishna Forgings FY26 audited consolidated filing modules | Replaces a one-company range check with three transparent reference points |
+| Rebuilt the public-data report as a peer comparison and added a reconciliation log | Makes source conflicts, exclusions and range limits visible rather than buried in narrative |
+| Added peer-calibrated working-capital scenarios (45 / 86 / 98 / 136 days) to Python, API and dashboard | Shows that 75.8% IRR is an optimistic case; sensitivity falls to 43.9%–28.4% at peer cash cycles |
+| Added a formula-driven `Peer benchmark` worksheet to a separate public-data workbook | Keeps sourced values, formulas and identity checks inspectable without changing the retained baseline workbook |
+| Aligned canonical documentation and browser/UAT evidence with the sign-in-free demo-role workflow | Prevents a polished product view from conflicting with documented controls |
+
 ## 5.0.0 (data-driven pricing clarification)
 | Change | Why |
 |---|---|

@@ -41,6 +41,12 @@ def test_cash_gap_uses_cash_received_not_invoices():
     assert fm.cash_gap(8)["gap_by_week"][0] < 0
 
 
+def test_peer_calibrated_working_capital_scenarios_lower_irr():
+    rows = fm.peer_calibrated_scenarios()
+    assert [row["working_capital_days"] for row in rows] == [45, 86, 98, 136]
+    assert [row["irr"] for row in rows] == sorted((row["irr"] for row in rows), reverse=True)
+
+
 # queueing
 def test_erlang_c_known_value():
     # Textbook check: 2 servers, offered load 1 => P(wait) = 1/3

@@ -10,6 +10,8 @@ from pathlib import Path
 from engine.cost_engine import MASTER, SAMPLE, cost_part
 from finance.full_model import FinancialAssumptions, financials
 from realdata import bharat_forge_fy26 as bf
+from realdata import ramkrishna_fy26 as rk
+from realdata import sansera_fy26 as se
 
 LAKH_PER_CRORE = 100.0
 DAYS = 365
@@ -19,8 +21,12 @@ def crore(lakh: float) -> float:
     return lakh / LAKH_PER_CRORE
 
 
-def metrics() -> dict[str, float]:
-    p, b, c = bf.PNL, bf.BALANCE_SHEET, bf.CASH_FLOW
+PEERS = (bf, se, rk)
+
+
+def metrics(company=bf) -> dict[str, float]:
+    """Filing-based ratios. All inputs are sourced; returned ratios are derived."""
+    p, b, c = company.PNL, company.BALANCE_SHEET, company.CASH_FLOW
     rev = p["revenue_from_operations"]
     # EBITDA is not a line in the filing: PBT before exceptionals + finance cost + D&A - other income.
     ebitda = p["profit_before_exceptional_and_tax"] + p["finance_costs"] + p["depreciation_and_amortisation"] - p["other_income"]
@@ -28,9 +34,8 @@ def metrics() -> dict[str, float]:
     debt = b["borrowings_non_current"] + b["borrowings_current"]
     liquid = b["cash_and_cash_equivalents"] + b["other_bank_balances"] + b["current_investments"]
     net_debt = debt - liquid
-    shares = p["paid_up_equity_share_capital"] / p["face_value_per_share_inr"]      # lakh shares
-    mcap = shares * bf.SHARE_PRICE_INR                                               # INR lakh
-    free_cash = c["cash_from_operations_after_tax"] - c["purchase_of_ppe"]
+    has_cash_flow = bool(c)
+    free_cash = c.get("cash_from_operations_after_tax", 0) - c.get("purchase_of_ppe", 0)
     net_margin = p["total_profit_for_period"] / rev
     turnover = rev / b["total_assets"]
     leverage = b["total_assets"] / b["total_equity"]
@@ -39,8 +44,8 @@ def metrics() -> dict[str, float]:
     dpo = b["trade_payables_current"] / material * DAYS
     return {
         "revenue": rev, "ebitda": ebitda, "ebitda_margin": ebitda / rev,
-        "reported_ebitda_gap_pct": (ebitda - bf.REPORTED_CONSOLIDATED_EBITDA_CRORE * LAKH_PER_CRORE)
-        / (bf.REPORTED_CONSOLIDATED_EBITDA_CRORE * LAKH_PER_CRORE),
+        "reported_ebitda_gap_pct": (ebitda - company.REPORTED_EBITDA_CRORE * LAKH_PER_CRORE)
+        / (company.REPORTED_EBITDA_CRORE * LAKH_PER_CRORE),
         "pbt_margin": p["profit_before_tax"] / rev, "effective_tax_rate": p["total_tax"] / p["profit_before_tax"],
         "material_share_of_revenue": material / rev,
         "employee_share_of_revenue": p["employee_benefit_expense"] / rev,
@@ -50,17 +55,34 @@ def metrics() -> dict[str, float]:
         "net_margin": net_margin, "asset_turnover": turnover, "equity_multiplier": leverage,
         "roe": net_margin * turnover * leverage,
         "dso_days": dso, "dio_days": dio, "dpo_days": dpo, "cash_conversion_days": dso + dio - dpo,
-        "capex": c["purchase_of_ppe"], "capex_to_revenue": c["purchase_of_ppe"] / rev,
-        "cfo": c["cash_from_operations_after_tax"], "cfo_to_ebitda": c["cash_from_operations_after_tax"] / ebitda,
-        "free_cash_flow": free_cash, "fcf_to_profit": free_cash / p["total_profit_for_period"],
-        "market_cap": mcap, "enterprise_value": mcap + net_debt,
-        "ev_to_ebitda": (mcap + net_debt) / ebitda, "price_to_earnings": bf.SHARE_PRICE_INR / p["eps_basic_inr"],
+        "capex": c.get("purchase_of_ppe"),
+        "capex_to_revenue": c.get("purchase_of_ppe", 0) / rev if has_cash_flow else None,
+        "cfo": c.get("cash_from_operations_after_tax"),
+        "cfo_to_ebitda": c.get("cash_from_operations_after_tax", 0) / ebitda if has_cash_flow else None,
+        "free_cash_flow": free_cash if has_cash_flow else None,
+        "fcf_to_profit": free_cash / p["total_profit_for_period"] if has_cash_flow else None,
+        "market_cap": (p["paid_up_equity_share_capital"] / p["face_value_per_share_inr"] * bf.SHARE_PRICE_INR)
+        if company is bf else None,
+        "enterprise_value": (p["paid_up_equity_share_capital"] / p["face_value_per_share_inr"] * bf.SHARE_PRICE_INR + net_debt)
+        if company is bf else None,
+        "ev_to_ebitda": ((p["paid_up_equity_share_capital"] / p["face_value_per_share_inr"] * bf.SHARE_PRICE_INR + net_debt) / ebitda)
+        if company is bf else None,
+        "price_to_earnings": bf.SHARE_PRICE_INR / p["eps_basic_inr"] if company is bf else None,
     }
 
 
 def balance_sheet_balances() -> bool:
     b = bf.BALANCE_SHEET
     return abs(b["total_assets"] - (b["total_equity"] + b["total_liabilities"])) < 0.01
+
+
+def peer_balance_sheet_balances(company) -> bool:
+    b = company.BALANCE_SHEET
+    return abs(b["total_assets"] - (b["total_equity"] + b["total_liabilities"])) < 0.01
+
+
+def peer_metrics() -> dict[str, dict[str, float]]:
+    return {company.COMPANY: metrics(company) for company in PEERS}
 
 
 def segment_margins() -> dict[str, float]:
@@ -74,11 +96,10 @@ def engine_sample_material_share() -> float:
 
 
 def working_capital_stress() -> list[dict[str, float | None]]:
-    """Re-run the case's 3-year financials with working-capital days taken from the real filing."""
-    m = metrics()
+    """Re-run the case under peer cash-cycle ranges; not a forecast for any peer."""
     rows = []
-    for label, days in (("Case assumption", 45), ("Real receivable days (DSO)", round(m["dso_days"])),
-                        ("Real cash conversion cycle", round(m["cash_conversion_days"]))):
+    for label, days in (("Case assumption", 45), ("Ramkrishna cash cycle", 86),
+                        ("Sansera cash cycle", 98), ("Bharat Forge cash cycle", 136)):
         f = financials(0.25, FinancialAssumptions(working_capital_days=days))
         rows.append({"case": label, "days": days, "irr": f["irr"], "payback_years": f["payback_years"]})
     return rows
@@ -86,19 +107,18 @@ def working_capital_stress() -> list[dict[str, float | None]]:
 
 def render() -> str:
     m, seg, wc = metrics(), segment_margins(), working_capital_stress()
+    peers = peer_metrics()
     lo, hi = bf.EN8_LISTING_TYPICAL_INR_PER_KG
     engine_rate = float(MASTER.lookup("MAT-EN8", date(2026, 11, 5)).value)
     f = lambda x: f"{x:,.1f}"  # noqa: E731
     pct = lambda x: f"{x * 100:.1f}%"  # noqa: E731
     out = [
-        "# Reality check on public data: Bharat Forge FY26",
+        "# Public-data benchmark: Indian forging and machining peers (FY26)",
         "",
-        "Generated by `python -m realdata.benchmark`. Every company figure comes from one audited filing; see `realdata/bharat_forge_fy26.py`.",
-        f"Source: NSE integrated filing, consolidated, audited, board date 7 May 2026 ({bf.SOURCE_URL}). Amounts in INR crore unless stated.",
+        "Generated by `python -m realdata.benchmark`. Every company input comes from an audited, consolidated NSE filing; ratios are derived from those inputs.",
+        f"Sources: Bharat Forge ({bf.SOURCE_URL}); Sansera ({se.SOURCE_URL}); Ramkrishna ({rk.SOURCE_URL}). Amounts in INR crore unless stated.",
         "",
-        "**What this is.** A large, listed, Pune-headquartered forging and machining group used as a reference point for ranges. It is far bigger and "
-        "more export-heavy than the hypothetical Pune maker in the case, so none of this proves the case. It tests whether the case's assumptions sit "
-        "inside or outside what a real company of this kind reports.",
+        "**What this is.** Three listed, audited, public-company reference points. They are different in size, customer mix and leverage from the hypothetical case. They calibrate ranges; they do not turn the case into a forecast for any company.",
         "",
         "## Reported results, recomputed",
         "",
@@ -112,6 +132,21 @@ def render() -> str:
         f"| Debt / equity (reported 0.72) | {m['debt_to_equity']:.2f} | Derived, matches filing |",
         f"| Net debt / EBITDA | {m['net_debt_to_ebitda']:.2f}x (net debt ₹{f(crore(m['net_debt']))} cr) | Derived |",
         f"| Balance sheet balances (assets = equity + liabilities) | {balance_sheet_balances()} | Checked |",
+        "",
+        "## Peer comparison (derived from audited FY26 consolidated filings)",
+        "",
+        "| Metric | Bharat Forge | Sansera | Ramkrishna |",
+        "|---|---:|---:|---:|",
+        *[f"| {label} | " + " | ".join(values) + " |" for label, values in (
+            ("Revenue (₹ cr)", [f"{crore(peers[x]['revenue']):,.1f}" for x in peers]),
+            ("EBITDA (₹ cr)", [f"{crore(peers[x]['ebitda']):,.1f}" for x in peers]),
+            ("EBITDA margin", [pct(peers[x]['ebitda_margin']) for x in peers]),
+            ("Material share of revenue", [pct(peers[x]['material_share_of_revenue']) for x in peers]),
+            ("Receivable days", [f"{peers[x]['dso_days']:.1f}" for x in peers]),
+            ("Cash conversion cycle (days)", [f"{peers[x]['cash_conversion_days']:.1f}" for x in peers]),
+            ("Debt / equity", [f"{peers[x]['debt_to_equity']:.2f}" for x in peers]),
+            ("Net debt / EBITDA", [f"{peers[x]['net_debt_to_ebitda']:.2f}x" for x in peers]),
+        )],
         "",
         "Two press figures for profit (₹1,089 cr and ₹1,080 cr) are not a conflict: the first is total profit including non-controlling interest, "
         "the second is the owners' share. The filing shows both.",
@@ -154,7 +189,7 @@ def render() -> str:
         f"| Working-capital days on revenue | 45 | DSO {m['dso_days']:.0f}, cash cycle {m['cash_conversion_days']:.0f} | **The case is light here.** See the stress test below. |",
         f"| EN8 steel rate, INR per kg | {engine_rate:.0f} (illustrative, A21) | {lo:.0f} to {hi:.0f} typical, 45 to 75 outer range, in undated seller listings | The case rate is above the typical listing. Steel moved sharply this year: {bf.STEEL_PRICE_YOY_NOTE}. That supports keeping a dated rate master. |",
         "",
-        "### Working-capital stress test (case financials re-run with real days)",
+        "### Peer-calibrated working-capital sensitivity (case financials re-run)",
         "",
         "| Case | Days | 3-year IRR | Cash payback (years) |",
         "|---|---:|---:|---:|",
@@ -162,15 +197,14 @@ def render() -> str:
           f"{r['payback_years']:.2f} |" if r["payback_years"] is not None else
           f"| {r['case']} | {r['days']} | {pct(r['irr']) if r['irr'] is not None else 'n/a'} | not within 3 years |" for r in wc],
         "",
-        "Read this as a sensitivity, not a forecast. Bharat Forge carries large export receivables and raw-material and finished-goods stock that the "
-        "case's quote-automation project would not add. The point is that 45 days is the case input furthest from the real reference, and a "
-        "reviewer should know how far the answer moves if it is wrong.",
+        "Read this as a sensitivity, not a forecast. These companies have different export, inventory and capex profiles. The useful conclusion is that the case's 45-day input is lighter than all peer cash cycles, so 75.8% is an optimistic case rather than a calibrated base case.",
         "",
         "## Limits",
         "",
-        "- One company, one year, consolidated. Not a peer set.",
+        "- Three companies, one year, consolidated. This is a range reference, not a peer valuation set.",
         "- Marketplace steel listings are undated and unverified; use them as a rough range only.",
         "- The share price is from 7 May 2026. Do not quote valuation multiples without refreshing it.",
+        "- Sansera cash-flow metrics are intentionally excluded until the iXBRL/PDF reconciliation issue is resolved.",
         "- Nothing here changes the case's status: it is still hypothetical, with no users and no interviews.",
         "",
     ]

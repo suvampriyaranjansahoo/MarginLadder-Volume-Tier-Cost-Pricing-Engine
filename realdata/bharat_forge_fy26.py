@@ -18,6 +18,7 @@ SOURCE_URL = (
     "https://nsearchives.nseindia.com/corporate/ixbrl/"
     "INTEGRATED_FILING_INDAS_156204_07052026224447_iXBRL_WEB.html"
 )
+COMPANY = "Bharat Forge"
 UNIT = "INR lakh"          # 1 crore = 100 lakh
 TAG = "Sourced"
 
@@ -89,6 +90,7 @@ INTER_SEGMENT_REVENUE = 104_391.30
 
 # Company-reported figure from the results press release and earnings call, for comparison only.
 REPORTED_CONSOLIDATED_EBITDA_CRORE = 2_921
+REPORTED_EBITDA_CRORE = REPORTED_CONSOLIDATED_EBITDA_CRORE
 REPORTED_PRESS_SOURCES = (
     "https://www.business-standard.com/markets/capital-market-news/bharat-forge-q4-pat-slips-17-yoy-to-rs-233-cr-126050700830_1.html",
     "https://www.autocarpro.in/news/bharat-forge-q4-net-profit-falls-175-revenue-rises-175-132472",

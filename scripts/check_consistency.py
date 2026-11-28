@@ -204,7 +204,7 @@ def required() -> None:
         check(f"required file {rel}", (ROOT / rel).exists())
     check("SQL findings say simulated", "simulated" in text("docs/analytics/sql_findings.md").lower())
     check("pilot design cites sample sizes", "per arm" in text("docs/product/pilot_design.md").lower() or "RFQs" in text("docs/product/pilot_design.md"))
-    check("README is 170 lines or fewer", len(text("README.md").splitlines()) <= 170)
+    check("README is 120 lines or fewer", len(text("README.md").splitlines()) <= 120)
     readme = text("README.md").lower()
     check("README discloses hypothetical case and absence of production users",
           "hypothetical" in readme and "no production users" in readme and "no real customer interviews" in readme)

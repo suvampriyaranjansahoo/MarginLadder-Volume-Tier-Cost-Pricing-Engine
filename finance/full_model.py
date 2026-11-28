@@ -31,6 +31,14 @@ class FinancialAssumptions:
     fee: float = 800000              # Brief
 
 
+PEER_CALIBRATED_WORKING_CAPITAL_SCENARIOS = {
+    "Case assumption": 45,
+    "Ramkrishna cash cycle": 86,
+    "Sansera cash cycle": 98,
+    "Bharat Forge cash cycle": 136,
+}
+
+
 def margin_only_npv(win_back: float, a: FinancialAssumptions = FinancialAssumptions(), inputs: CaseInputs = CaseInputs()) -> float:
     """3-year NPV of net recovered margin less the fee (Model!B20). No tax, no working capital."""
     pool = float(calculate(inputs, win_back_rate=D(str(win_back))).lost_rfq_margin_pool)
@@ -102,6 +110,16 @@ def financials(win_back: float = 0.25, a: FinancialAssumptions = FinancialAssump
         "irr": irr(fcf), "payback_years": payback_years(cumulative),
         "deepest_cash_need": min(cumulative),
     }
+
+
+def peer_calibrated_scenarios(win_back: float = 0.25) -> list[dict[str, float | str | None]]:
+    """Case sensitivity at public-peer cash-cycle reference points, not peer forecasts."""
+    rows: list[dict[str, float | str | None]] = []
+    for label, days in PEER_CALIBRATED_WORKING_CAPITAL_SCENARIOS.items():
+        result = financials(win_back, FinancialAssumptions(working_capital_days=days))
+        rows.append({"scenario": label, "working_capital_days": days, "irr": result["irr"],
+                     "payback_years": result["payback_years"], "npv": result["npv"]})
+    return rows
 
 
 def irr(cash_flows: list[float], lo: float = -0.99, hi: float = 10.0) -> float | None:

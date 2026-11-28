@@ -25,6 +25,6 @@ def test_scenario_validation_rejects_invalid_yield():
 
 def test_public_benchmark_has_provenance_and_limit():
     benchmark = public_benchmark()
-    assert "Bharat Forge" in benchmark["source"]
+    assert "NSE filings" in benchmark["source"]
     assert len(benchmark["metrics"]) == 5
-    assert "One large" in benchmark["limits"]
+    assert "Three listed companies" in benchmark["limits"]

@@ -92,6 +92,7 @@ def test_finance_and_analysis_endpoints(client):
     fin = client.get("/api/finance-case", headers=h).json()
     assert "assumptions" in fin["classification"] and fin["base_case"]["annual_recovered_margin"] == "2160000.00"
     assert fin["net_capacity"]["net_hours"] == 4680
+    assert [r["working_capital_days"] for r in fin["peer_calibrated_working_capital"]] == [45, 86, 98, 136]
     a = client.get("/api/analysis", headers=h).json()
     assert 0.5 < a["queueing"]["today"]["wait_days"] < 0.65
     assert a["capacity"]["break_even_fit"] == pytest.approx(0.463, abs=0.001)

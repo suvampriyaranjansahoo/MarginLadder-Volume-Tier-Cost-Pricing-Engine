@@ -91,16 +91,16 @@ def calculate(scenario: ForgingScenario = ForgingScenario()) -> dict[str, str]:
 def public_benchmark() -> dict[str, object]:
     """Public FY26 range reference. Source and limits are returned with the data."""
     return {
-        "classification": "Public benchmark only; independent portfolio case, not affiliated with Bharat Forge.",
-        "source": "docs/finance/real_company_benchmark.md (Bharat Forge FY26 audited consolidated filing)",
+        "classification": "Public benchmark only; independent portfolio case, not affiliated with any referenced company.",
+        "source": "docs/finance/real_company_benchmark.md (audited FY26 consolidated NSE filings)",
         "metrics": [
-            {"metric": "EBITDA margin", "value": "17.4%", "comparison": "Case quote margin: 12%; not like-for-like."},
-            {"metric": "Forgings segment margin", "value": "14.0%", "comparison": "A public segment range reference, not a price target."},
-            {"metric": "Material share of revenue", "value": "45.1%", "comparison": "Case sample part: 38.7% of price."},
-            {"metric": "Receivable days", "value": "85 days", "comparison": "Case working-capital assumption: 45 days."},
-            {"metric": "Cash conversion cycle", "value": "136 days", "comparison": "Stress test, not a forecast for the case."},
+            {"metric": "EBITDA margin", "value": "15.2% to 18.1%", "comparison": "Case quote margin: 12%; not like-for-like."},
+            {"metric": "Material share of revenue", "value": "41.6% to 51.0%", "comparison": "Case sample part: 38.7% of price."},
+            {"metric": "Receivable days", "value": "65 to 85 days", "comparison": "Case working-capital assumption: 45 days."},
+            {"metric": "Cash conversion cycle", "value": "86 to 136 days", "comparison": "Peer-calibrated case sensitivity: 43.9% to 28.4% IRR."},
+            {"metric": "Bharat Forge Forgings segment margin", "value": "14.0%", "comparison": "Single-company segment reference, not a price target."},
         ],
-        "limits": "One large, export-heavy company and one audited year; do not infer internal operations or apply values as case facts.",
+        "limits": "Three listed companies and one audited year; do not infer internal operations or apply ranges as case facts.",
     }
 
 

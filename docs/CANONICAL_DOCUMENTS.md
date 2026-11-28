@@ -11,6 +11,7 @@ Use only these as current sources of truth. Superseded files are retained only w
 | Financial model audit | `docs/finance/model_audit.md` |
 | Monthly FP&A model | `model/MarginLadder_Monthly_FP&A_Model.xlsx` |
 | Financial decision bridge | `docs/finance/decision_bridge.md` |
+| Public-data benchmark and reconciliation | `docs/finance/real_company_benchmark.md`, `docs/finance/data_reconciliation_log.md` |
 | Business rules | `docs/ba/business_rules.md` |
 | UAT scripts | `docs/ba/uat_scripts.md` |
 | Product decision log | `docs/product/decision_log.md` |

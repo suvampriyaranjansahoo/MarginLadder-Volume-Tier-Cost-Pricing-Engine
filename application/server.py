@@ -183,6 +183,7 @@ def finance_case(user: dict[str, Any] = Depends(current_user)) -> dict[str, Any]
         "scenarios": finance_scenarios(),
         "net_capacity": full_model.net_capacity_value(),
         "cash_view": {k: v for k, v in full_model.financials().items() if k in {"npv", "irr", "payback_years", "deepest_cash_need"}},
+        "peer_calibrated_working_capital": full_model.peer_calibrated_scenarios(),
     }
 
 
