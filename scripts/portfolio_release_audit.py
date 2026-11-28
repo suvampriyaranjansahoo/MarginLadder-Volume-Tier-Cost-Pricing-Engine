@@ -24,6 +24,8 @@ def main() -> int:
         "docs/portfolio/release_evidence_matrix.md",
         "docs/portfolio/ai_use_disclosure.md",
         "docs/portfolio/research_source_register.md",
+        "docs/portfolio/research_to_decision_brief.md",
+        "docs/portfolio/field_validation_playbook.md",
         "docs/portfolio/final_execution_checklist.md",
         "docs/upgrade_regression_report_v3_2_1.md",
         "docs/one_page_memo.pdf",
@@ -110,6 +112,13 @@ def main() -> int:
     signoff = (ROOT / "docs/portfolio/release_signoff.md").read_text(encoding="utf-8").lower()
     check("release sign-off explicitly rules out fabricated external proof",
           "not interviews" in signoff and "not represented as completed" in signoff)
+
+    research_brief = (ROOT / "docs/portfolio/research_to_decision_brief.md").read_text(encoding="utf-8").lower()
+    field_playbook = (ROOT / "docs/portfolio/field_validation_playbook.md").read_text(encoding="utf-8").lower()
+    check("research brief separates public context from validation claims",
+          "does not claim market validation" in research_brief and "official cpq documentation" in research_brief)
+    check("field playbook keeps sensitive evidence outside git and provides a validator",
+          "outside the repository" in field_playbook and "validate_external_evidence.py" in field_playbook)
 
     passed = sum(ok for _, ok, _ in checks)
     for name, ok, detail in checks:

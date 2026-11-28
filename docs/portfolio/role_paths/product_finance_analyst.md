@@ -26,5 +26,6 @@ The brief describes 720 RFQs per year and an assumed 5% lost-RFQ rate. At ₹20 
 
 The 25% effective win-back is an explicit assumption. The ₹21.6 lakh is modelled contribution, not realised revenue or profit. No real customer, production or pilot evidence is claimed.
 
-## Added in 3.3.1: stress the 25%
-Open `model/MarginLadder_finance_extension.xlsx`, sheets `Win-back` and `MarginLadder link`. The 25% is split into 50% of losses due to delay times 50% faster-quote wins. The case fails in 6 of 30 grid cells, and a 6-month ramp moves payback from 4.9 to 7.9 months [Derived]. Working-capital days seen in listed peers run from −12 to 115 (median 22), and IRR stays at or above 33% across that range.
+## Research and validation extension
+
+Open `docs/portfolio/research_to_decision_brief.md`, `docs/finance/real_company_benchmark.md` and `model/MarginLadder_peer_benchmark_extension.xlsx`. The public peer set is used to stress, not replace, the 45-day case working-capital assumption: 75, 78 and 105 effective days produce lower modelled IRRs. The field-validation playbook pre-registers exactly what would be needed to move a result from an assumption to observed evidence.

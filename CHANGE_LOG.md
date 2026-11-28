@@ -1,5 +1,12 @@
 # Change log
 
+## 5.2.0 (research-to-decision and field-validation readiness)
+| Change | Why |
+|---|---|
+| Added research-to-decision brief using official industry, public-filing, CPQ-control and BA-practice sources | Connects public evidence to the pilot recommendation without overstating market validation |
+| Added field-validation playbook and private evidence-bundle validator | Makes interviews, usability work, independent UAT and finance actuals auditable while keeping sensitive data outside Git |
+| Updated Product Finance and BA walkthroughs | Makes the evidence boundary and next validation step easy to defend in interviews |
+
 ## 5.0.1 (corrections and README; application version unchanged)
 | Change | Why |
 |---|---|

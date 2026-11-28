@@ -37,6 +37,10 @@ A connected BA work sample linking the business problem, rules, use cases, proce
 
 Claim the BA artefacts and technical traceability you built and can explain. Do not claim stakeholder interviews, validated personas, user acceptance, process adoption or business sign-off before executing the prepared fieldwork.
 
+## Field-ready extension
+
+The [research-to-decision brief](../research_to_decision_brief.md) distinguishes public context from case evidence. The [field-validation playbook](../field_validation_playbook.md) then turns discovery, usability, UAT and finance actuals into privacy-safe, reviewable evidence. `scripts/validate_external_evidence.py` checks completed private logs without adding sensitive records to the repository.
+
 
 ## Five-minute evidence pack
 
