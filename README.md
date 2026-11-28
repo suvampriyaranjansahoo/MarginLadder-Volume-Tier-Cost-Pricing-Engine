@@ -1,130 +1,140 @@
 # MarginLadder
 
-### Interactive RFQ-to-Quote Control Tower for Forging & Machining
+### Product Finance Case Study: Should a manufacturer fund RFQ-to-quote automation?
 
-**A working local product that connects RFQ workflow, deterministic costing, commercial approvals, operational diagnostics and investment decisions.**
+**MarginLadder is a decision system for testing whether faster, more controlled quotation can create enough incremental contribution to justify an ₹8 lakh investment.**
 
-[Open the local demo](#run-it-locally) · [See the business case](#the-decision) · [Review evidence](#quality-and-traceability)
+[Watch the product](#interactive-decision-system) · [Read the recommendation](#investment-recommendation) · [Inspect the economics](#financial-bridge) · [Run it locally](#run-the-demo)
 
-> **Independent portfolio case.** MarginLadder is a hypothetical Pune auto-components manufacturer scenario. Bharat Forge is referenced only through its public FY26 disclosures as a range check. This is not an affiliated, internal, deployed, or production system.
+> **Independent portfolio case.** This is a hypothetical Pune auto-components manufacturer. All RFQ, quote and operating records are synthetic or assumption-led. Bharat Forge is used only as a public FY26 range benchmark; this project is not affiliated with, deployed by, or based on internal Bharat Forge data.
 
-| Turnaround control | Commercial discipline | Decision confidence |
+## Investment question
+
+The business faces a modelled **9-working-day quote cycle** against a **4-day target**. Management is considering an **₹8 lakh** workflow and costing build.
+
+The financial question is not “can we automate?” It is:
+
+> **Can reducing preventable RFQ delay recover enough contribution, after run cost and cash constraints, to justify staged investment?**
+
+## Investment recommendation
+
+**Fund measurement and a reversible workflow pilot. Do not approve a full costing-automation rollout yet.**
+
+The model can show a credible upside, but it cannot prove causality. Before capital is released for scale, the team must establish whether delay—not another factor such as price, technical fit or plant capacity—is actually causing lost RFQs.
+
+| Decision | Rationale | Evidence required before moving forward |
 |---|---|---|
-| See every RFQ, owner, due date and bottleneck | Create repeatable tiered quotes with visible approvals | Stress assumptions before funding automation |
+| **Approve now:** measurement + workflow pilot | Low-regret way to make queue, ownership and approval delay visible | Stage timestamps, loss reasons, pricing parity and pilot usage |
+| **Defer:** broad costing automation | Costing is not yet proven to be the primary bottleneck | Observed share of cycle time spent in costing and rework |
+| **Scale later:** wider automation | Only if the pilot creates incremental contribution under downside assumptions | Conversion lift, margin protection, capacity confirmation and cash impact |
 
-## Watch the dashboard
+## Financial bridge
 
-The application opens directly with no login. This dashboard walkthrough shows the RFQ control centre, decision views and operational outputs in action.
+The base case links operations to investment economics without treating an opportunity pool as a forecast.
+
+```text
+720 annual RFQs
+× 5% assumed lost RFQs                         = 36 lost RFQs
+× ₹20 lakh assumed average order value
+× 12% assumed contribution margin              = ₹86.4 lakh contribution pool
+× 25% assumed recoverable share                = ₹21.6 lakh recovered contribution
+− ₹2 lakh annual run cost                      = ₹19.6 lakh net annual contribution
+→ ₹8 lakh implementation fee / net benefit     = 4.9-month operating payback
+```
+
+| Modelled output | Result | Product-finance interpretation |
+|---|---:|---|
+| Lost-RFQ contribution pool | ₹86.4 lakh | Opportunity ceiling; it is not revenue or a forecast |
+| Recovered contribution | ₹21.6 lakh | Depends on the unobserved 25% win-back assumption |
+| Net contribution after run cost | ₹19.6 lakh | Operating view before tax and working capital |
+| Operating payback | 4.9 months | Useful for operating economics; do not call it cash payback |
+| Cash payback | 23.6 months | Includes tax and working-capital assumptions |
+| 3-year IRR | 75.8% | Includes working-capital release; must be stress-tested |
+| Break-even win-back | 11.6% | The required threshold, including one year of run cost |
+
+The model deliberately separates released estimator capacity from cash savings. Hours become cash only if cost is removed or the organisation converts the capacity into profitable additional work.
+
+## Interactive decision system
 
 ![MarginLadder interactive dashboard walkthrough](docs/dashboard_demo.gif)
 
-## What you can interact with
+The local application turns the financial questions into inspectable operating evidence.
 
-<p align="center">
-  <img src="docs/dash_overview.png" alt="MarginLadder RFQ operations overview" width="49%" />
-  <img src="docs/dash_ops.png" alt="MarginLadder operational dashboard" width="49%" />
-</p>
 <p align="center">
   <img src="docs/dash_decision.png" alt="MarginLadder investment decision dashboard" width="49%" />
   <img src="docs/dash_risk.png" alt="MarginLadder risk and sensitivity dashboard" width="49%" />
 </p>
 
-| Explore | What it demonstrates |
+| Interaction | Financial question it answers |
 |---|---|
-| **RFQ workspace** | Searchable register, owners, due dates, statuses, overdue visibility and activity history |
-| **Costing & quote snapshots** | Deterministic decimal calculations, dated rates, three volume tiers and saved quote versions |
-| **Approval flow** | Configurable ₹25 lakh illustrative approval threshold and an append-only audit trail |
-| **Business-case economics** | Contribution pool, break-even win-back, operating payback and scenario sensitivity |
-| **Forging economics simulator** | Change steel cost, yield, cycle time, energy, utilisation and working-capital days live |
-| **Sector benchmark** | Clearly sourced Bharat Forge FY26 public-data context, separate from synthetic case data |
-| **Operational diagnostics** | Cycle-time baseline, application KPIs, queue model and capacity sensitivity |
+| **Change steel price, yield, cycle time, energy, utilisation or working-capital days** | Does unit contribution remain attractive when key operating drivers move? |
+| **Review tiered costing and saved quote snapshots** | Is pricing repeatable, traceable and protected from rate/version drift? |
+| **Inspect approval and audit events** | Where does quote delay sit, and are commercial controls being followed? |
+| **Review queue and cycle-time diagnostics** | Is the economic hypothesis about waiting time plausible enough to pilot? |
+| **Compare against the public benchmark panel** | Are case assumptions within a visible sector range—and what remains different? |
 
-## One workflow. One decision trail.
+> The real-time forging simulator is an illustrative unit-economics sensitivity tool. It is not a Bharat Forge cost model and it does not replace the full Excel cash-flow model for NPV, IRR or cash payback.
+
+## What problem the product solves
+
+RFQ-to-quote processes often keep operational and financial information separate: estimators work in fragmented tools, approvers lack a common view of exposure, and finance receives a business case after assumptions have already become embedded in the proposed solution.
+
+MarginLadder creates one traceable chain:
 
 ```mermaid
 flowchart LR
-    A[RFQ received] --> B[Visible owner, status & due date]
+    A[RFQ intake] --> B[Owner, due date & workflow state]
     B --> C[Deterministic tiered costing]
-    C --> D{Approval threshold}
-    D -->|Within threshold| E[Quote ready]
-    D -->|Above threshold| F[Commercial approval]
-    F --> E
-    E --> G[Quote snapshot & audit trail]
-    G --> H[KPIs, queue diagnostics & investment scenario]
+    C --> D[Commercial approval control]
+    D --> E[Quote snapshot & audit trail]
+    E --> F[Cycle-time and capacity diagnostics]
+    F --> G[Investment scenario and decision gate]
 ```
 
-The point is not to automate every decision. It is to make each hand-off, price and assumption visible enough to test before scaling.
+This lets finance challenge the assumptions before funding scale: where delay occurs, what recovery is required, what cash is tied up and what evidence would change the decision.
 
-## The decision
+## Bharat Forge public-data context
 
-**Should a manufacturer fund RFQ-to-quote automation?**
+Bharat Forge FY26 public disclosures are used to stress-test the case—not to create the case itself.
 
-The case starts with a 9-working-day modelled quote cycle against a 4-day target and an ₹8 lakh proposed build. Rather than assuming automation is the answer, MarginLadder tests where value could come from—and what must be true before scaling.
+| Public FY26 reference | How it is used |
+|---|---|
+| 17.4% EBITDA margin / 14.0% Forgings segment margin | Range context for the hypothetical 12% quote-margin assumption; not like-for-like |
+| 45.1% material share of revenue | Context for material sensitivity and the forging-economics view |
+| 85 receivable days / 136-day cash conversion cycle | Tests whether the case's 45-day working-capital input is too optimistic |
 
-**Recommendation: pilot workflow visibility and approval control first; do not approve broad costing automation until observed stage-time and rework data show costing is the bottleneck.**
+The stress test shows the direction of risk: when the working-capital assumption moves from 45 days to the public reference points, the modelled 3-year IRR falls from **75.8%** to **44.4%** at 85 days and **28.4%** at 136 days. That is a sensitivity, not a forecast. Read the source and limits in [the public-data benchmark note](docs/finance/real_company_benchmark.md).
 
-| Modelled decision output | Result | Interpretation |
-|---|---:|---|
-| Annual RFQs / lost at 5% | 720 / 36 | Brief input and derived arithmetic |
-| Lost-RFQ contribution pool | ₹86.4 lakh | Ceiling of opportunity, not a forecast |
-| Recovered contribution at 25% win-back | ₹21.6 lakh | Assumption-led scenario |
-| Operating payback | 4.9 months | Pre-tax operating view; not cash payback |
-| Cash payback | 23.6 months | Includes tax and working-capital assumptions |
-| 3-year IRR | 75.8% | With working-capital release; sensitivity required |
-| Estimator hours released | 5,400 gross / 4,680 net | Capacity released, not automatically cash savings |
+## Decision gates and downside controls
 
-## Run it locally
+The recommendation changes only when evidence changes.
+
+| Gate | Test | Decision implication |
+|---|---|---|
+| Bottleneck | If costing exceeds 40% of observed cycle time | Narrow the scope toward costing first |
+| Causality | If fewer than 25% of at least 20 coded lost RFQs are delay-related | Stop after the pilot gate; do not attribute win-back to workflow speed |
+| Capacity | If spare capacity is below the 46% break-even fit | Re-run economics for displacement before scale |
+| Realised lift | If pilot win-back is below 10% after six months | Do not fund the next release |
+| Commercial control | If pricing exceptions rise | Stop and correct pricing parity before expansion |
+
+## Run the demo
 
 ```bash
 pip install -r requirements-dev.txt
 uvicorn application.server:app --reload
 ```
 
-Open [http://127.0.0.1:8000](http://127.0.0.1:8000). No account or password is required. The app creates a local SQLite database with fictional RFQs on first use.
-
-### Try these interactions
-
-| In the app | What changes | Why it matters |
-|---|---|---|
-| Open an RFQ and calculate three volumes | Unit price, annual value and quote snapshot are reproduced | Demonstrates commercial costing, not a static mock-up |
-| Change the **Demo role** | Approval and routing actions appear for the selected demonstration path | Makes workflow controls tangible without requiring a login |
-| Change steel price or forging yield | Unit contribution, annual contribution and working-capital exposure recalculate | Tests whether the case survives an input shock |
-| Inspect the audit trail | RFQ, quote and decision events remain visible | Shows traceability behind operational claims |
-| Compare with the public benchmark | Sector reference stays separate from the hypothetical case | Prevents a plausible benchmark being presented as client data |
-
-For an additional interactive view, open the [original finance dashboard](http://127.0.0.1:8000/prototype/business_dashboard.html).
-
-## How the product is built
-
-| Layer | Implementation | Quality signal |
-|---|---|---|
-| Workflow application | FastAPI + SQLite | RFQ tracking, transitions, demo role paths and audit events |
-| Pricing engine | Python `Decimal` | Dated rate master, validated inputs, tier schedules and reproducible snapshots |
-| Financial model | Excel + Python twin | Driver-based plan, cash view, NPV/IRR, sensitivity and reconciliation |
-| Scenario layer | Deterministic Python API | Live forging-economics sensitivity with bounded inputs and tests |
-| Analytics | Python, SQL and trace tools | Funnel/KPI analysis, queueing, capacity and sample-size tools |
-| Documentation | Decision, product, BA and delivery packs | Traceability from problem through validation design |
-
-## Bharat Forge context—used responsibly
-
-The project uses selected public Bharat Forge FY26 disclosures to check whether the illustrative case sits in a plausible sector range. It does not use private data or claim to represent Bharat Forge operations.
-
-| Public reference | Why it matters to the case |
-|---|---|
-| 17.4% EBITDA margin / 14.0% Forgings segment margin | Context for the case's 12% quote-margin assumption; not like-for-like |
-| 45.1% material share of revenue | Context for input-cost exposure and the forging simulator |
-| 85 receivable days / 136-day cash conversion cycle | Shows why the case's 45-day working-capital assumption requires stress testing |
-
-Read the source, method and limits in [the public-data benchmark note](docs/finance/real_company_benchmark.md).
+Open [http://127.0.0.1:8000](http://127.0.0.1:8000). No account is required; the local database is seeded with fictional RFQs. Start in the RFQ workspace, calculate a quote, inspect the audit trail, then use the forging-economics and business-case panels to challenge the investment case.
 
 ## Quality and traceability
 
-Every important statement is designed to be inspectable:
-
-- **Public benchmark:** audited public filing data, with source and limits
-- **Synthetic application data:** fictional RFQs and demo workflow events
-- **Assumptions:** labelled commercial and operating inputs requiring real-world validation
-- **Derived outputs:** transparent arithmetic from those inputs
+| Evidence type | Where to inspect it |
+|---|---|
+| Financial model and reconciliation | `model/MarginLadder_Monthly_FP&A_Model.xlsx`, [model audit](docs/finance/model_audit.md), `python -m finance.reconcile` |
+| Decision logic and assumptions | [investment memo](docs/portfolio/Investment_Memo.md) and [financial decision bridge](docs/finance/decision_bridge.md) |
+| Public-company benchmark method | [Bharat Forge benchmark note](docs/finance/real_company_benchmark.md) |
+| Workflow behaviour and limits | [UI workflow check](docs/validation/ui_workflow_check.md) |
+| Claim classification | [evidence ledger](docs/portfolio/evidence_ledger.md) |
 
 ```bash
 pytest
@@ -134,29 +144,13 @@ python scripts/check_consistency.py
 python scripts/portfolio_release_audit.py
 ```
 
-The financial reconciliation currently matches 64 of 64 checked workbook cells. See the [evidence ledger](docs/portfolio/evidence_ledger.md), [model audit](docs/finance/model_audit.md), [UI workflow check](docs/validation/ui_workflow_check.md), and [forging simulator methodology](docs/finance/forging_economics_simulator.md) for the underlying evidence and boundaries.
+The financial reconciliation currently matches **64 of 64** checked workbook cells. Every output is labelled as public benchmark data, synthetic demo data, an assumption, or derived arithmetic.
 
-<details>
-<summary><strong>What this project deliberately does not claim</strong></summary>
+## Scope boundary
 
-It does not claim production deployment, customer adoption, realised savings, validated cycle-time improvement, internal Bharat Forge data, ERP integration, or production-grade identity management. The project demonstrates a working local MVP, explicit financial scenarios and a validation-ready operating model.
+This project demonstrates a working local MVP and a finance-led investment case. It does **not** claim real customer data, production deployment, user adoption, realised savings, ERP integration, internal Bharat Forge information, or production-grade identity controls.
 
-</details>
-
-## Repository map
-
-```text
-application/   Local interactive FastAPI workspace
-engine/        Deterministic costing, rate and tier-pricing logic
-finance/       Business-case, scenario and reconciliation models
-analytics/     SQL, product metrics and decision-analysis utilities
-model/         Financial planning and valuation workbooks
-docs/          Evidence, methodology, validation and decision records
-```
-
-## What would make this decision-grade in the real world?
-
-The next step is not more automation. It is evidence: interview estimators, sales and finance users; capture real RFQ stage timestamps; validate rate ownership; and compare pilot outcomes against pre-agreed cycle-time, compliance and margin guardrails. See the [validation plan](docs/portfolio/validation_plan.md).
+The next valuable step is to capture observed stage timestamps, loss reasons and rate ownership from a real pilot, then re-run the case against measured—not assumed—drivers. See the [validation plan](docs/portfolio/validation_plan.md).
 
 ---
 
