@@ -3,8 +3,9 @@
 ### Should a manufacturer fund RFQ-to-quote automation? A Product Finance case study
 **A decision model that tests whether faster, better-controlled quoting wins back enough profit to justify an ₹8 lakh build, then checks the assumptions against three audited forging companies.** (RFQ = a customer's request for a price.)
 
-[![CI](https://github.com/suvampriyaranjansahoo/MarginLadder-Volume-Tier-Cost-Pricing-Engine/actions/workflows/ci.yml/badge.svg)](https://github.com/suvampriyaranjansahoo/MarginLadder-Volume-Tier-Cost-Pricing-Engine/actions/workflows/ci.yml) ![Case](https://img.shields.io/badge/case-hypothetical-orange)
-### ▶ Try it in 30 seconds, no install
+[![CI](https://github.com/suvampriyaranjansahoo/MarginLadder-Volume-Tier-Cost-Pricing-Engine/actions/workflows/ci.yml/badge.svg)](https://github.com/suvampriyaranjansahoo/MarginLadder-Volume-Tier-Cost-Pricing-Engine/actions/workflows/ci.yml) [![Case](https://img.shields.io/badge/case-hypothetical-orange)](https://suvampriyaranjansahoo.github.io/MarginLadder-Volume-Tier-Cost-Pricing-Engine/business_dashboard.html)
+
+### ⏱ Try it in 30 seconds, no install
 **[Open the live decision dashboard](https://suvampriyaranjansahoo.github.io/MarginLadder-Volume-Tier-Cost-Pricing-Engine/business_dashboard.html)** · [Costing demo](https://suvampriyaranjansahoo.github.io/MarginLadder-Volume-Tier-Cost-Pricing-Engine/costing_demo.html) · [Approval card](https://suvampriyaranjansahoo.github.io/MarginLadder-Volume-Tier-Cost-Pricing-Engine/approval_card.html)
 
 ![MarginLadder dashboard walkthrough](docs/dashboard_demo.gif)
@@ -26,14 +27,14 @@
 | Cash payback | 23.6 months | After tax and working capital |
 | Break-even win-back | 11.6% | Below this the build does not pay |
 
-<details><summary><b>Full economics and the flow behind them</b></summary>
+<details><summary><b>Full economics and the flow behind the headline</b></summary>
 
 ```mermaid
 flowchart TD
-  A["720 RFQs a year, 5% lost = 36"] --> B["₹20 lakh order x 12% margin<br/>= ₹86.4 lakh pool"]
-  B --> C["25% recoverable = ₹21.6 lakh"]
-  C --> D["less ₹2 lakh run cost = ₹19.6 lakh net"]
-  D --> E["₹8 lakh build: 4.9 months operating payback"]
+  A[720 RFQs a year, 5% lost = 36] --> B[₹20 lakh order x 12% margin<br/>= ₹86.4 lakh pool]
+  B --> C[25% recoverable = ₹21.6 lakh]
+  C --> D[less ₹2 lakh run cost = ₹19.6 lakh net]
+  D --> E[₹8 lakh build: 4.9 months operating payback]
 ```
 
 | Output | Result | How to read it |
@@ -43,7 +44,7 @@ flowchart TD
 | Break-even win-back, fee only | 9.3% | Ignores the run cost |
 | Deepest cash need | ₹14.8 lakh | Funding to arrange, not the fee alone |
 | Capacity fit | 46% | Spare capacity needed before wins can be delivered |
-| Load / queue wait | 78% / 31% load, 0.57 day wait | Queueing model, not observed |
+| Load / queue wait | 78% / 0.57 day | Queueing model, not observed |
 | Estimator hours released | 5,400 gross, 4,680 net | Capacity, not cash |
 </details>
 
@@ -52,7 +53,7 @@ Quote cycle is modelled at **9 working days against a 4-day target**. **Fund mea
 
 | Decision | Why | Evidence needed to move on |
 |---|---|---|
-| **Approve now:** measurement and workflow pilot | Cheap, reversible, shows queue and approval delay | Stage timestamps, loss reasons, pilot usage |
+| **Approve now:** measurement and workflow pilot | Cheap, reversible, shows queue and approval delay | Stage timestamps, lost reasons, pilot usage |
 | **Defer:** broad costing automation | Costing is not shown to be the bottleneck | Observed share of cycle time in costing and rework |
 | **Scale later:** wider automation | Only if the pilot lifts contribution in a downside case | Conversion lift, margin, capacity, cash |
 
@@ -61,7 +62,7 @@ Audited FY26 consolidated filings for [Bharat Forge, Sansera and Ramkrishna Forg
 
 | Case input | Case | Public reference | Reading |
 |---|---:|---|---|
-| Quote margin on price | 12% | EBITDA 15.2% to 18.1% | Not like for like (quote margin is before overheads), but 12% is not aggressive |
+| Quote margin on price | 12% | EBITDA 15.2% to 18.1% | Not like-for-like; but 12% is not aggressive |
 | Material share | 38.7% | 41.6% to 51.0% of revenue | Close |
 | Working capital | 45 days | 75 to 105 effective days on revenue | **Case is light** |
 
@@ -76,7 +77,7 @@ Receivable days apply to revenue. Inventory and payable days are measured on mat
 | Sansera | 65 / 169 / 136 | 78 | 48.0% |
 | Bharat Forge | 85 / 195 / 144 | 105 | 36.4% |
 
-A sensitivity, not a forecast: the companies differ in exports, inventory and capex. See the [reconciliation log](docs/finance/data_reconciliation_log.md).
+A sensitivity, not a forecast: companies differ in exports, inventory and capex. See the [reconciliation log](docs/finance/data_reconciliation_log.md).
 </details>
 
 ## The product
@@ -106,10 +107,12 @@ Try changing steel price, yield, cycle time or working-capital days to see if un
 
 Five-minute path: [fictional company context](docs/portfolio/fictional_company_context.md) → [evidence ledger](docs/portfolio/evidence_ledger.md) → [research-to-decision brief](docs/portfolio/research_to_decision_brief.md) → [model audit](docs/finance/model_audit.md) → [field-validation playbook](docs/portfolio/field_validation_playbook.md).
 
+Also in `docs/portfolio/role_paths/`: consulting and project management. **Start with three files:** [one-page brief](docs/portfolio/one_page_brief.md), [evidence ledger](docs/portfolio/evidence_ledger.md), [model audit](docs/finance/model_audit.md).
+
 ## Run it locally
 ```bash
 pip install -r requirements-dev.txt
-uvicorn application.server:app --reload      # open http://127.0.0.1:8000, no account needed
+uvicorn application.server:app --reload       # open http://127.0.0.1:8000, no account needed
 pytest && python -m finance.reconcile && python scripts/check_consistency.py
 ```
 
@@ -117,4 +120,4 @@ pytest && python -m finance.reconcile && python scripts/check_consistency.py
 No real customer data, **no production users**, **no real customer interviews**, no production deployment, no realised savings, no ERP integration, no internal company information. The live pages are static prototypes, not the running application. Next step: observed stage timestamps and loss reasons from a real pilot, per the [validation plan](docs/portfolio/validation_plan.md).
 
 ---
-Built by **Suvam Priyaranjan Sahoo** · [GitHub](https://github.com/suvampriyaranjansahoo) · [LinkedIn](https://linkedin.com/in/suvam-priyaranjan-sahoo-18b7412bb) · [Portfolio](https://suvampriyaranjansahooportfolio.vercel.app)
+Built by **Suvam Priyaranjan Sahoo** · [GitHub](https://github.com/suvampriyaranjansahoo) · [LinkedIn](https://linkedin.com/in/suvam-priyaranjan-sahoo-18b7412b) · [Portfolio](https://suvampriyaranjansahooportfolio.vercel.app)
