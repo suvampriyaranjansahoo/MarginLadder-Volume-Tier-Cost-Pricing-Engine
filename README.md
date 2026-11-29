@@ -106,8 +106,6 @@ Try changing steel price, yield, cycle time or working-capital days to see if un
 
 Five-minute path: [fictional company context](docs/portfolio/fictional_company_context.md) → [evidence ledger](docs/portfolio/evidence_ledger.md) → [research-to-decision brief](docs/portfolio/research_to_decision_brief.md) → [model audit](docs/finance/model_audit.md) → [field-validation playbook](docs/portfolio/field_validation_playbook.md).
 
-Also in `docs/portfolio/role_paths/`: consulting and project management. **Start with three files:** [one-page brief](docs/portfolio/one_page_brief.md), [evidence ledger](docs/portfolio/evidence_ledger.md), [model audit](docs/finance/model_audit.md).
-
 ## Run it locally
 ```bash
 pip install -r requirements-dev.txt
