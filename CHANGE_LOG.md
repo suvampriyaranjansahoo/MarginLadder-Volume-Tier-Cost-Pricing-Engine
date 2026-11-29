@@ -1,5 +1,11 @@
 # Change log
 
+## 5.3.0 (realistic-fictional case context)
+| Change | Why |
+|---|---|
+| Added the fictional PPC company context and three synthetic RFQ scenarios | Makes the operating constraints and financial decision easier to understand without inventing a client, customer or outcome |
+| Linked the recruiter route to the context | Lets reviewers see what is realistic simulation versus sourced or observed evidence |
+
 ## 5.2.0 (research-to-decision and field-validation readiness)
 | Change | Why |
 |---|---|

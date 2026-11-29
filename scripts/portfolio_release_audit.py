@@ -26,6 +26,7 @@ def main() -> int:
         "docs/portfolio/research_source_register.md",
         "docs/portfolio/research_to_decision_brief.md",
         "docs/portfolio/field_validation_playbook.md",
+        "docs/portfolio/fictional_company_context.md",
         "docs/portfolio/final_execution_checklist.md",
         "docs/upgrade_regression_report_v3_2_1.md",
         "docs/one_page_memo.pdf",
@@ -119,6 +120,10 @@ def main() -> int:
           "does not claim market validation" in research_brief and "official cpq documentation" in research_brief)
     check("field playbook keeps sensitive evidence outside git and provides a validator",
           "outside the repository" in field_playbook and "validate_external_evidence.py" in field_playbook)
+    fictional_context = (ROOT / "docs/portfolio/fictional_company_context.md").read_text(encoding="utf-8").lower()
+    check("fictional company context is realistic without claiming customer evidence",
+          "realistic simulation" in fictional_context and "not a disguised client" in fictional_context
+          and "three realistic but synthetic rfq situations" in fictional_context)
 
     passed = sum(ok for _, ok, _ in checks)
     for name, ok, detail in checks:

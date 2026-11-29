@@ -1,7 +1,7 @@
 # Recruiter walkthrough — start here
 
 ## Five-minute route
-1. Read `docs/portfolio/one_minute_case_brief.md`.
+1. Read `docs/portfolio/fictional_company_context.md`, then `docs/portfolio/one_minute_case_brief.md`.
 2. Open `model/MarginLadder_Monthly_FP&A_Model.xlsx`.
 3. Read `docs/finance/decision_bridge.md` for the recommendation and its financial logic.
 4. Read `docs/finance/model_audit.md` for formulas, reconciliation and caveats.
@@ -14,7 +14,7 @@
 - Associate Product Manager: `docs/portfolio/role_paths/apm.md`
 - Consulting Analyst: `docs/portfolio/role_paths/consulting_analyst.md`
 
-These are four ways to explain one coherent case, not four separate products.
+These are four ways to explain one coherent fictional case, not four separate products.
 
 ## Interpret the metrics correctly
 Every value is a case input, derived calculation, explicit assumption or synthetic demonstration. No customer outcomes are observed. The 4.9-month operating payback is pre-tax and before working capital; the cash model produces 23.6 months under additional assumptions.
