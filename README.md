@@ -9,14 +9,12 @@
 **[Open the live decision dashboard](https://suvampriyaranjansahoo.github.io/MarginLadder-Volume-Tier-Cost-Pricing-Engine/business_dashboard.html)** · [Costing demo](https://suvampriyaranjansahoo.github.io/MarginLadder-Volume-Tier-Cost-Pricing-Engine/costing_demo.html) · [Approval card](https://suvampriyaranjansahoo.github.io/MarginLadder-Volume-Tier-Cost-Pricing-Engine/approval_card.html)
 
 ![MarginLadder dashboard walkthrough](docs/dashboard_demo.gif)
-
 ## What this shows
 - **Finance:** NPV, IRR, cash payback and break-even in Python, matched to the Excel model on **64 of 64** cells.
 - **Real-data discipline:** case assumptions range-checked against Bharat Forge, Sansera and Ramkrishna FY26 filings. One assumption came out too light, and the README says so.
 - **Product and analysis:** a working FastAPI and SQLite quoting app, a prioritised pilot, and decision gates that can reverse the recommendation.
 
 > **Hypothetical case.** The Pune manufacturer is invented. All records are synthetic or assumption-led. There are no production users, no real customer interviews, no UAT sign-off and no realised savings. The three public companies are range references only. Not affiliated with them.
-
 ## Headline result
 **3-year IRR is 36% to 76%, depending on how much cash is tied up in working capital.** 76% is the case's own 45-day assumption. 36% to 50% uses peer receivable, inventory and payable days.
 
@@ -115,7 +113,6 @@ pip install -r requirements-dev.txt
 uvicorn application.server:app --reload       # open http://127.0.0.1:8000, no account needed
 pytest && python -m finance.reconcile && python scripts/check_consistency.py
 ```
-
 ## Limits
 No real customer data, **no production users**, **no real customer interviews**, no production deployment, no realised savings, no ERP integration, no internal company information. The live pages are static prototypes, not the running application. Next step: observed stage timestamps and loss reasons from a real pilot, per the [validation plan](docs/portfolio/validation_plan.md).
 
