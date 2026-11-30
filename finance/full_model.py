@@ -33,9 +33,9 @@ class FinancialAssumptions:
 
 PEER_CALIBRATED_WORKING_CAPITAL_SCENARIOS = {
     "Case assumption": 45,
-    "Ramkrishna cash cycle": 86,
-    "Sansera cash cycle": 98,
-    "Bharat Forge cash cycle": 136,
+    "Ramkrishna effective days": 75,
+    "Sansera effective days": 78,
+    "Bharat Forge effective days": 105,
 }
 
 
@@ -113,7 +113,7 @@ def financials(win_back: float = 0.25, a: FinancialAssumptions = FinancialAssump
 
 
 def peer_calibrated_scenarios(win_back: float = 0.25) -> list[dict[str, float | str | None]]:
-    """Case sensitivity at public-peer cash-cycle reference points, not peer forecasts."""
+    """Case sensitivity at public-peer effective revenue-day reference points, not peer forecasts."""
     rows: list[dict[str, float | str | None]] = []
     for label, days in PEER_CALIBRATED_WORKING_CAPITAL_SCENARIOS.items():
         result = financials(win_back, FinancialAssumptions(working_capital_days=days))
