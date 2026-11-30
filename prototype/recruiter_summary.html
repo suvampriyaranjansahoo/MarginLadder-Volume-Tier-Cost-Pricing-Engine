@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MarginLadder | 2-minute case summary</title>
+<meta name="description" content="Should a manufacturer fund RFQ-to-quote automation? A hypothetical Product Finance case study with a recommendation, numbers and decision gates.">
+<style>
+:root{--bg:#f4f7f6;--panel:#fff;--ink:#14302c;--mut:#5f736e;--line:#dfe8e5;--teal:#0d655d;--teal2:#1c9383;--tint:#e5f4f0;--blue:#315d9d;--amber:#a76a16;--amberbg:#fff4df;--red:#b4473f;--shadow:0 12px 34px rgba(20,48,44,.07);color-scheme:light dark}
+@media (prefers-color-scheme:dark){:root{--bg:#0a1415;--panel:#112123;--ink:#e6f2f0;--mut:#93aaa6;--line:#1f3a3b;--teal:#4fd1c0;--teal2:#2a8f86;--tint:#12312f;--blue:#9fb4ff;--amber:#f2b155;--amberbg:#2d2410;--red:#f0806f;--shadow:0 12px 34px rgba(0,0,0,.35)}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(900px 380px at 90% -100px,rgba(28,147,131,.16),transparent 70%),var(--bg);color:var(--ink);font:16px/1.55 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1040px;margin:auto;padding:28px 20px 56px}
+a{color:var(--teal);text-decoration:none;font-weight:600}a:hover{text-decoration:underline}
+.brand{display:flex;align-items:center;gap:12px;margin-bottom:26px}
+.mark{width:40px;height:40px;border-radius:12px;background:linear-gradient(145deg,#0a4f49,#1fa08e);display:grid;place-items:center;color:#fff;font-weight:800}
+.brand b{font-size:18px;letter-spacing:-.4px}.brand span{display:block;font-size:12px;color:var(--mut)}
+.banner{display:flex;gap:10px;align-items:flex-start;background:var(--amberbg);border:1px solid color-mix(in srgb,var(--amber) 35%,transparent);color:var(--ink);border-radius:12px;padding:11px 14px;font-size:13.5px;margin-bottom:22px}
+.banner b{color:var(--amber)}
+h1{font-size:clamp(28px,5vw,44px);line-height:1.1;letter-spacing:-1.4px;margin:0 0 12px;font-weight:800}
+h1 em{font-style:normal;background:linear-gradient(90deg,var(--teal),var(--blue));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:18px;color:var(--mut);max-width:760px;margin:0 0 26px}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:34px}
+.btn{display:inline-flex;align-items:center;gap:8px;border-radius:11px;padding:11px 16px;font-weight:700;font-size:14px;border:1px solid var(--line);background:var(--panel);color:var(--ink);transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-2px);box-shadow:var(--shadow);text-decoration:none}
+.btn.primary{background:linear-gradient(180deg,var(--teal2),var(--teal));color:#fff;border-color:transparent}
+@media (prefers-color-scheme:dark){.btn.primary{color:#062321}}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:34px}
+.kpi{position:relative;overflow:hidden;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 16px 14px;box-shadow:var(--shadow);animation:up .5s cubic-bezier(.2,.7,.2,1) both}
+.kpi::before{content:"";position:absolute;inset:0 0 auto 0;height:3px;background:linear-gradient(90deg,var(--teal2),var(--blue))}
+.kpi:nth-child(2){animation-delay:.05s}.kpi:nth-child(3){animation-delay:.1s}.kpi:nth-child(4){animation-delay:.15s}
+.kpi small{display:block;color:var(--mut);font-size:12px;font-weight:600}
+.kpi b{display:block;font-size:30px;letter-spacing:-1px;line-height:1.15;margin:6px 0 2px;font-variant-numeric:tabular-nums}
+.kpi span{font-size:12px;color:var(--mut)}
+h2{font-size:22px;letter-spacing:-.6px;margin:0 0 4px}
+.sub{color:var(--mut);margin:0 0 16px;font-size:14.5px}
+section{margin-bottom:38px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:var(--shadow)}
+.grid2{display:grid;grid-template-columns:1.1fr .9fr;gap:14px}
+.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:13.5px}
+.flow span{background:var(--tint);border:1px solid var(--line);border-radius:10px;padding:8px 11px;font-weight:600}
+.flow i{font-style:normal;color:var(--mut)}
+.bars{display:grid;gap:12px}
+.bar{display:grid;grid-template-columns:150px minmax(0,1fr) 56px;gap:10px;align-items:center;font-size:13.5px}
+.bar .t{height:12px;background:var(--tint);border-radius:99px;overflow:hidden}
+.bar .t i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--teal2),var(--blue));transform-origin:left;animation:grow .9s cubic-bezier(.2,.7,.2,1) both}
+.bar.case .t i{background:linear-gradient(90deg,#d49a3a,#e3b45c)}
+.bar b{text-align:right;font-variant-numeric:tabular-nums}
+.note{font-size:13px;color:var(--mut);margin:12px 0 0}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.step{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px}
+.step b{display:block;margin-bottom:4px}.step p{margin:0;color:var(--mut);font-size:14px}
+.tag{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.4px;border-radius:99px;padding:3px 9px;margin-bottom:8px}
+.tag.go{background:var(--tint);color:var(--teal)}.tag.wait{background:var(--amberbg);color:var(--amber)}.tag.later{background:color-mix(in srgb,var(--blue) 16%,transparent);color:var(--blue)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{font-size:11px;text-transform:uppercase;letter-spacing:.7px;color:var(--mut);text-align:left;padding:8px 10px;border-bottom:1px solid var(--line)}
+td{padding:10px;border-bottom:1px solid var(--line)}
+tr:last-child td{border-bottom:0}
+td b{font-variant-numeric:tabular-nums}
+.proof{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.proof div{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px}
+.proof b{display:block;font-size:22px;letter-spacing:-.6px}.proof span{font-size:12.5px;color:var(--mut)}
+img.shot{width:100%;border-radius:12px;border:1px solid var(--line);display:block}
+footer{color:var(--mut);font-size:13px;border-top:1px solid var(--line);padding-top:16px}
+@keyframes up{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@media (max-width:820px){.kpis,.proof{grid-template-columns:repeat(2,minmax(0,1fr))}.grid2,.steps{grid-template-columns:1fr}.bar{grid-template-columns:110px minmax(0,1fr) 50px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
+@media print{body{background:#fff}.cta{display:none}.kpi,.card{box-shadow:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="brand"><div class="mark">M</div><div><b>MarginLadder</b><span>Product Finance case study · 2-minute summary</span></div></div>
+
+  <div class="banner" role="note"><b>Hypothetical case.</b><span>The Pune manufacturer is invented. All records are synthetic or assumption-led. No production users, no real customer interviews, no realised savings. The three public companies are range references only and are not affiliated.</span></div>
+
+  <h1>Should a manufacturer fund <em>RFQ-to-quote automation</em>?</h1>
+  <p class="lead">A decision model that tests whether faster, better-controlled quoting wins back enough profit to justify an ₹8 lakh build, then checks the assumptions against three audited forging companies. (RFQ = a customer's request for a price.)</p>
+
+  <div class="cta">
+    <a class="btn primary" href="business_dashboard.html">Open the decision dashboard →</a>
+    <a class="btn" href="costing_demo.html">Costing demo</a>
+    <a class="btn" href="approval_card.html">Approval card</a>
+    <a class="btn" href="https://github.com/suvampriyaranjansahoo/MarginLadder-Volume-Tier-Cost-Pricing-Engine">GitHub repo</a>
+  </div>
+
+  <div class="kpis" aria-label="Headline numbers">
+    <div class="kpi"><small>3-year IRR range</small><b>36% to 76%</b><span>Depends on working-capital days</span></div>
+    <div class="kpi"><small>Cash payback</small><b>23.6 mo</b><span>After tax and working capital</span></div>
+    <div class="kpi"><small>Break-even win-back</small><b>11.6%</b><span>Below this the build does not pay</span></div>
+    <div class="kpi"><small>Recovered contribution</small><b>₹21.6 L</b><span>A year, at an unobserved 25% win-back</span></div>
+  </div>
+
+  <section>
+    <h2>The logic in one line</h2>
+    <p class="sub">How a lost-quote problem becomes a funding decision.</p>
+    <div class="card"><div class="flow">
+      <span>720 RFQs a year, 5% lost = 36</span><i>→</i><span>₹20 lakh order × 12% margin = ₹86.4 lakh pool</span><i>→</i><span>25% recoverable = ₹21.6 lakh</span><i>→</i><span>less ₹2 lakh run cost = ₹19.6 lakh net</span><i>→</i><span>₹8 lakh build, 4.9 months operating payback</span>
+    </div></div>
+  </section>
+
+  <section>
+    <h2>The finding that matters</h2>
+    <p class="sub">The case's own 45-day working-capital input was light against public peers, so the headline return was checked, not trusted.</p>
+    <div class="card">
+      <div class="bars" role="img" aria-label="3-year IRR by working-capital assumption: case 75.8 percent, Ramkrishna 49.8, Sansera 48.0, Bharat Forge 36.4">
+        <div class="bar case"><span>Case (45 days)</span><div class="t"><i style="width:75.8%"></i></div><b>75.8%</b></div>
+        <div class="bar"><span>Ramkrishna (75)</span><div class="t"><i style="width:49.8%;animation-delay:.08s"></i></div><b>49.8%</b></div>
+        <div class="bar"><span>Sansera (78)</span><div class="t"><i style="width:48%;animation-delay:.16s"></i></div><b>48.0%</b></div>
+        <div class="bar"><span>Bharat Forge (105)</span><div class="t"><i style="width:36.4%;animation-delay:.24s"></i></div><b>36.4%</b></div>
+      </div>
+      <p class="note">3-year IRR by effective working-capital days on revenue. FY26 audited consolidated filings, range sensitivity only, not a forecast for any company.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Recommendation</h2>
+    <p class="sub">Quote cycle is modelled at 9 working days against a 4-day target. The model cannot prove that delay, rather than price, fit or capacity, is why RFQs are lost.</p>
+    <div class="steps">
+      <div class="step"><span class="tag go">APPROVE NOW</span><b>Measurement and workflow pilot</b><p>Cheap and reversible. Shows queue and approval delay.</p></div>
+      <div class="step"><span class="tag wait">DEFER</span><b>Broad costing automation</b><p>Costing is not shown to be the bottleneck yet.</p></div>
+      <div class="step"><span class="tag later">SCALE LATER</span><b>Wider automation</b><p>Only if the pilot lifts contribution in a downside case.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Gates that would change the answer</h2>
+    <p class="sub">The recommendation is conditional, and each condition is measurable.</p>
+    <div class="card"><table>
+      <thead><tr><th>Gate</th><th>Test</th><th>If it trips</th></tr></thead>
+      <tbody>
+        <tr><td><b>Bottleneck</b></td><td>Costing is over 40% of observed cycle time</td><td>Narrow scope to costing first</td></tr>
+        <tr><td><b>Causality</b></td><td>Under 25% of at least 20 coded lost RFQs are delay-related</td><td>Stop after the pilot gate</td></tr>
+        <tr><td><b>Capacity</b></td><td>Spare capacity below the 46% fit</td><td>Re-run economics for displacement</td></tr>
+        <tr><td><b>Realised lift</b></td><td>Pilot win-back below 10% after six months</td><td>Do not fund the next release</td></tr>
+      </tbody></table></div>
+  </section>
+
+  <section>
+    <h2>Why the numbers can be trusted</h2>
+    <p class="sub">Engineering checks behind the case.</p>
+    <div class="proof">
+      <div><b>64 / 64</b><span>Python cells match the Excel model</span></div>
+      <div><b>3.11 to 3.13</b><span>Python versions tested in CI</span></div>
+      <div><b>792</b><span>Automated cross-file consistency checks</span></div>
+      <div><b>3</b><span>Audited FY26 filings used as range checks</span></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>The product</h2>
+    <p class="sub">A working FastAPI and SQLite quoting app: tiered pricing, saved quote snapshots and an approval trail for quotes above ₹25 lakh. It runs locally; these pages are static prototypes.</p>
+    <img class="shot" src="docs/dash_decision.png" alt="Investment decision dashboard screenshot" loading="lazy" onerror="this.style.display='none'">
+  </section>
+
+  <footer>Built by <b>Suvam Priyaranjan Sahoo</b> · <a href="https://github.com/suvampriyaranjansahoo">GitHub</a> · <a href="https://linkedin.com/in/suvam-priyaranjan-sahoo-18b7412b">LinkedIn</a> · <a href="https://suvampriyaranjansahooportfolio.vercel.app">Portfolio</a></footer>
+</div>
+</body>
+</html>

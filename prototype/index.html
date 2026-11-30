@@ -1,11 +1,27 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>MarginLadder demos</title>
-<style>body{font:16px/1.5 system-ui,sans-serif;max-width:640px;margin:48px auto;padding:0 16px;color:#1b1f24}a{color:#0b5cad}li{margin:8px 0}small{color:#555}</style></head>
-<body><h1>MarginLadder demos</h1>
+<style>
+:root{--bg:#f4f7f6;--panel:#fff;--ink:#14302c;--mut:#5f736e;--line:#dfe8e5;--teal:#0d655d;--tint:#e5f4f0;color-scheme:light dark}
+@media (prefers-color-scheme:dark){:root{--bg:#0a1415;--panel:#112123;--ink:#e6f2f0;--mut:#93aaa6;--line:#1f3a3b;--teal:#4fd1c0;--tint:#12312f}}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(800px 340px at 90% -80px,rgba(28,147,131,.18),transparent 70%),var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+main{max-width:720px;margin:0 auto;padding:56px 20px}
+h1{font-size:clamp(28px,6vw,40px);letter-spacing:-1.2px;margin:0 0 8px}
+p{color:var(--mut);margin:0 0 24px}
+.cards{display:grid;gap:12px}
+a.c{display:block;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px;color:var(--ink);text-decoration:none;transition:transform .15s,box-shadow .15s,border-color .15s}
+a.c:hover{transform:translateY(-2px);border-color:var(--teal);box-shadow:0 14px 32px rgba(20,48,44,.12)}
+a.c b{display:block;font-size:16px}a.c span{color:var(--mut);font-size:13.5px}
+a.c.star{background:linear-gradient(135deg,var(--tint),var(--panel))}
+small{display:block;margin-top:22px;color:var(--mut)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head>
+<body><main><h1>MarginLadder demos</h1>
 <p>Static prototypes of a <b>hypothetical</b> Pune auto-components case. Synthetic data, no real customers or users.</p>
-<ul>
-<li><a href="business_dashboard.html">Investment decision dashboard</a></li>
-<li><a href="costing_demo.html">Tiered costing demo</a></li>
-<li><a href="approval_card.html">Approval card</a></li></ul>
-<p><small>The full workflow application runs locally. See the repository README.</small></p></body></html>
+<div class="cards">
+<a class="c star" href="recruiter_summary.html"><b>2-minute case summary →</b><span>Question, headline numbers, recommendation and decision gates on one page</span></a>
+<a class="c" href="business_dashboard.html"><b>Investment decision dashboard</b><span>Scenarios, sensitivity, cash view and capacity</span></a>
+<a class="c" href="costing_demo.html"><b>Tiered costing demo</b><span>Volume-tier cost and price breakdown</span></a>
+<a class="c" href="approval_card.html"><b>Approval card</b><span>Quote approval with audit trail</span></a>
+</div>
+<small>The full workflow application runs locally. See the repository README.</small></main></body></html>
