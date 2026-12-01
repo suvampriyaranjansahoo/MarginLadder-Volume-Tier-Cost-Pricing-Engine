@@ -26,7 +26,7 @@
 | Lost-RFQ contribution pool | ₹86.4 lakh a year | 720 RFQs, 5% lost, ₹20 lakh order, 12% margin. A ceiling, not a forecast |
 | Recovered contribution (base) | ₹21.6 lakh a year | Rests on an unobserved 25% win-back |
 | Cash payback | 23.6 months | After tax and working capital |
-| Break-even win-back | 11.6% | Below this the build does not pay |
+| Break-even win-back | 11.6% | Below this the build does not pay. The 12.5% conservative case clears it by only 0.9 points |
 
 <details><summary><b>Full economics</b></summary>
 
@@ -39,7 +39,7 @@
 | Estimator hours released | 5,400 gross, 4,680 net | Capacity, not cash |
 </details>
 
-**Charts** (drawn by GitHub from the numbers here; the second is simulated). The conservative case, 12.5% win-back, clears the 11.6% break-even by only 0.9 points.
+**Chart 1: how much cash is tied up.** Each bar is the 3-year IRR (yearly return on the ₹8 lakh build) if that many days of revenue are stuck in working capital: the case's own 45 days, then the real cash cycles of Ramkrishna, Sansera and Bharat Forge. More cash stuck means a lower return, so the 45-day assumption is optimistic.
 ```mermaid
 xychart-beta
   title "3-year IRR (%) at each working-capital level"
@@ -47,6 +47,7 @@ xychart-beta
   y-axis "IRR %" 0 --> 80
   bar [75.8, 49.8, 48.0, 36.4]
 ```
+**Chart 2: where the quote-cycle days go (simulated).** Each bar is one stage's share of all elapsed days across 60 simulated RFQs, and the value is in the label. Approval wait is the biggest at 26.7%. This is generated data, not a real plant.
 ```mermaid
 xychart-beta
   title "Simulated cycle: % of elapsed days by stage"
