@@ -1,22 +1,20 @@
 <div align="center">
 
 # MarginLadder
-**Should a manufacturer fund RFQ-to-quote automation?** &nbsp; `HYPOTHETICAL CASE` `SYNTHETIC DATA`
+### Should a manufacturer fund RFQ-to-quote automation?
+<sub>Does faster, better-controlled quoting win back enough profit to pay for an ₹8 lakh build? A Product Finance decision model, checked against three audited forging companies. RFQ = a customer's request for a price.</sub>
 
-| ₹86.4 lakh | 11.6% | 23.6 months | 36% to 76% |
-|:--:|:--:|:--:|:--:|
-| lost-RFQ margin pool a year | break-even win-back | cash payback | 3-year IRR range |
+<table><tr><td align="center"><h2>36% to 76%</h2><sub>3-year IRR range</sub></td><td align="center"><h2>23.6 months</h2><sub>cash payback</sub></td><td align="center"><h2>11.6%</h2><sub>break-even win-back</sub></td><td align="center"><h2>₹86.4 lakh</h2><sub>lost-RFQ margin pool a year</sub></td></tr></table>
 
-[![CI](https://github.com/suvampriyaranjansahoo/MarginLadder-Volume-Tier-Cost-Pricing-Engine/actions/workflows/ci.yml/badge.svg)](https://github.com/suvampriyaranjansahoo/MarginLadder-Volume-Tier-Cost-Pricing-Engine/actions/workflows/ci.yml) ![Case](https://img.shields.io/badge/case-hypothetical-orange) ![Python](https://img.shields.io/badge/python-3.11%20%7C%203.12%20%7C%203.13-blue) ![Stack](https://img.shields.io/badge/FastAPI%20%2B%20SQLite-prototype-009688)  
-**[▶ Live dashboard](https://suvampriyaranjansahoo.github.io/MarginLadder-Volume-Tier-Cost-Pricing-Engine/business_dashboard.html)** · **[Costing demo](https://suvampriyaranjansahoo.github.io/MarginLadder-Volume-Tier-Cost-Pricing-Engine/costing_demo.html)** · **[Approval card](https://suvampriyaranjansahoo.github.io/MarginLadder-Volume-Tier-Cost-Pricing-Engine/approval_card.html)**  
-[Result](#headline-result) · [Recommendation](#recommendation) · [Real-company check](#real-company-check) · [Product](#the-product) · [Pick a role](#pick-your-role) · [Verify it](#verify-it-yourself) · [Limits](#limits)
+[![CI](https://github.com/suvampriyaranjansahoo/MarginLadder-Volume-Tier-Cost-Pricing-Engine/actions/workflows/ci.yml/badge.svg)](https://github.com/suvampriyaranjansahoo/MarginLadder-Volume-Tier-Cost-Pricing-Engine/actions/workflows/ci.yml) ![Case](https://img.shields.io/badge/case-hypothetical-orange) ![Data](https://img.shields.io/badge/data-synthetic-lightgrey) ![Python](https://img.shields.io/badge/python-3.11%20%7C%203.12%20%7C%203.13-blue) ![Stack](https://img.shields.io/badge/FastAPI%20%2B%20SQLite-prototype-009688)
+### ▶ [Open the live decision dashboard](https://suvampriyaranjansahoo.github.io/MarginLadder-Volume-Tier-Cost-Pricing-Engine/business_dashboard.html)
+[2-minute case summary](https://suvampriyaranjansahoo.github.io/MarginLadder-Volume-Tier-Cost-Pricing-Engine/recruiter_summary.html) · [Costing demo](https://suvampriyaranjansahoo.github.io/MarginLadder-Volume-Tier-Cost-Pricing-Engine/costing_demo.html) · [Approval card](https://suvampriyaranjansahoo.github.io/MarginLadder-Volume-Tier-Cost-Pricing-Engine/approval_card.html)
 
+<a href="https://suvampriyaranjansahoo.github.io/MarginLadder-Volume-Tier-Cost-Pricing-Engine/business_dashboard.html"><img src="docs/dashboard_demo.gif" alt="MarginLadder dashboard walkthrough. Click to open the live dashboard." width="88%" /></a>
 </div>
 
 > [!IMPORTANT]
 > **Hypothetical case.** The Pune manufacturer is invented. All records are synthetic or assumption-led. There are no production users, no real customer interviews, no UAT sign-off and no realised savings. The three public companies are range references only. Not affiliated with them.
-
-**Should a manufacturer spend ₹8 lakh automating RFQ-to-quote work?** (RFQ = a customer's request for a price.) This project models whether faster, better-controlled quoting wins back enough profit to pay for the build, then checks the assumptions against three audited forging companies.
 
 ## Headline result
 **3-year IRR is 36% to 76%, depending on how much cash is tied up in working capital.** 76% (75.8%) is the case's own 45-day assumption. 36% to 50% uses peer receivable, inventory and payable days.
@@ -39,7 +37,7 @@
 | Estimator hours released | 5,400 gross, 4,680 net | Capacity, not cash |
 </details>
 
-**Chart 1: how much cash is tied up.** Each bar is the 3-year IRR (yearly return on the ₹8 lakh build) if that many days of revenue are stuck in working capital: the case's own 45 days, then the real cash cycles of Ramkrishna, Sansera and Bharat Forge. More cash stuck means a lower return, so the 45-day assumption is optimistic.
+**Chart 1: how much cash is tied up.** Each bar is the 3-year IRR if that many days of revenue are stuck in working capital: the case's own 45 days, then the cash cycles of Ramkrishna, Sansera and Bharat Forge. More cash stuck means a lower return, so the 45-day assumption is optimistic.
 ```mermaid
 xychart-beta
   title "3-year IRR (%) at each working-capital level"
@@ -47,7 +45,7 @@ xychart-beta
   y-axis "IRR %" 0 --> 80
   bar [75.8, 49.8, 48.0, 36.4]
 ```
-**Chart 2: where the quote-cycle days go (simulated).** Each bar is one stage's share of all elapsed days across 60 simulated RFQs, and the value is in the label. Approval wait is the biggest at 26.7%. This is generated data, not a real plant.
+**Chart 2: where the quote-cycle days go (simulated).** Each bar is one stage's share of elapsed days across 60 simulated RFQs. Approval wait is the biggest at 26.7%. This is generated data, not a real plant.
 ```mermaid
 xychart-beta
   title "Simulated cycle: % of elapsed days by stage"
@@ -69,10 +67,7 @@ Quote cycle is modelled at **9 working days against a 4-day target**. **Fund mea
 
 ```mermaid
 flowchart LR
-  G1{"Costing over 40%<br/>of observed cycle time?"} -- yes --> S1["Narrow scope to costing first"]
-  G2{"Under 25% of 20+ coded<br/>lost RFQs delay-related?"} -- yes --> S2["Stop after the pilot gate"]
-  G3{"Spare capacity<br/>below the 46% fit?"} -- yes --> S3["Re-run economics for displacement"]
-  G4{"Win-back under 10%<br/>after six months?"} -- yes --> S4["Do not fund the next release"]
+  G1{"Costing over 40%<br/>of observed cycle time?"} -- yes --> S1["Narrow scope to costing first"]; G2{"Under 25% of 20+ coded<br/>lost RFQs delay-related?"} -- yes --> S2["Stop after the pilot gate"]; G3{"Spare capacity<br/>below the 46% fit?"} -- yes --> S3["Re-run economics for displacement"]; G4{"Win-back under 10%<br/>after six months?"} -- yes --> S4["Do not fund the next release"]
 ```
 </details>
 
@@ -98,7 +93,9 @@ Receivable days apply to revenue; inventory and payable days apply to material c
 </details>
 
 ## The product
-<p align="center"><img src="docs/dashboard_demo.gif" alt="MarginLadder dashboard walkthrough" width="98%" /><br><img src="docs/dash_decision.png" alt="Investment decision dashboard" width="49%" /> <img src="docs/dash_risk.png" alt="Risk and sensitivity dashboard" width="49%" /><br>Try changing steel price, yield, cycle time or working-capital days to see if unit contribution survives. Calculate a tiered quote, open its saved snapshot, then approve a quote above ₹25 lakh and read the audit trail. The forging simulator is illustrative, not a Bharat Forge cost model.</p>
+<p align="center"><a href="https://suvampriyaranjansahoo.github.io/MarginLadder-Volume-Tier-Cost-Pricing-Engine/business_dashboard.html"><img src="docs/dash_decision.png" alt="Investment decision dashboard" width="49%" /></a> <a href="https://suvampriyaranjansahoo.github.io/MarginLadder-Volume-Tier-Cost-Pricing-Engine/business_dashboard.html"><img src="docs/dash_risk.png" alt="Risk and sensitivity dashboard" width="49%" /></a></p>
+
+**Try it:** change steel price, yield, cycle time or working-capital days and see if unit contribution survives. Calculate a tiered quote, open its saved snapshot, then approve a quote above ₹25 lakh and read the audit trail. The forging simulator is illustrative, not a Bharat Forge cost model.
 
 ## Pick your role
 | If you hire for | Start here | What it shows |
@@ -106,7 +103,9 @@ Receivable days apply to revenue; inventory and payable days apply to material c
 | 💰 Product Finance / Finance Analyst | [Investment economics](docs/portfolio/role_paths/product_finance_analyst.md) · [FP&A](docs/portfolio/role_paths/finance_analyst.md) | 64 of 64 Excel-to-Python match; [model audit](docs/finance/model_audit.md) with severity-rated findings |
 | 🧩 APM / Product Analyst | [Framing, MVP, metrics](docs/portfolio/role_paths/apm.md) | PRD, decision log, RICE sensitivity, pilot design with guardrails |
 | 📋 Business Analyst | [Process, requirements, UAT](docs/portfolio/role_paths/business_analyst.md) | Business rules, use cases, traceability, 12 UAT scripts (designed, not yet executed) |
-| 📊 Consulting, project management | [`role_paths/`](docs/portfolio/role_paths) | Five-minute path: [context](docs/portfolio/fictional_company_context.md) → [evidence ledger](docs/portfolio/evidence_ledger.md) → [brief](docs/portfolio/research_to_decision_brief.md) → [model audit](docs/finance/model_audit.md) |
+| 📊 Consulting, project management | [`role_paths/`](docs/portfolio/role_paths) | Sizing, options, delivery plan and governance |
+
+**Short on time?** 30 seconds: the dashboard above. 5 minutes: [context](docs/portfolio/fictional_company_context.md) → [evidence ledger](docs/portfolio/evidence_ledger.md) → [brief](docs/portfolio/research_to_decision_brief.md) → [model audit](docs/finance/model_audit.md). 30 minutes: run it below.
 
 ## Verify it yourself
 | Claim | Check | Expected |
@@ -115,6 +114,7 @@ Receivable days apply to revenue; inventory and payable days apply to material c
 | Docs agree with `numbers.json` | `python scripts/check_consistency.py` | every check passes |
 | Costing engine is deterministic | `python engine/cost_engine.py` | `24/24 tests passed` |
 | Run the app and tests | `pip install -r requirements-dev.txt && pytest`, then `uvicorn application.server:app --reload` | app opens at http://127.0.0.1:8000, no account needed |
+
 ## Limits
-No real customer data, **no production users**, **no real customer interviews**, no production deployment, no realised savings, no ERP integration, no internal company information. The live pages are static prototypes, not the running application. Next step: observed stage timestamps and loss reasons from a real pilot, per the [validation plan](docs/portfolio/validation_plan.md).  
-Built by **Suvam Priyaranjan Sahoo** · [GitHub](https://github.com/suvampriyaranjansahoo) · [LinkedIn](https://linkedin.com/in/suvam-priyaranjan-sahoo-18b7412b) · [Portfolio](https://suvampriyaranjansahooportfolio.vercel.app)
+No real customer data, **no production users**, **no real customer interviews**, no production deployment, no realised savings, no ERP integration, no internal company information. The live pages are static prototypes, not the running application. Next step: observed stage timestamps and loss reasons from a real pilot, per the [validation plan](docs/portfolio/validation_plan.md).
+<div align="center">Built by <b>Suvam Priyaranjan Sahoo</b> · <a href="https://github.com/suvampriyaranjansahoo">GitHub</a> · <a href="https://linkedin.com/in/suvam-priyaranjan-sahoo-18b7412bb">LinkedIn</a> · <a href="https://suvampriyaranjansahooportfolio.vercel.app">Portfolio</a></div>
