@@ -37,21 +37,8 @@
 | Estimator hours released | 5,400 gross, 4,680 net | Capacity, not cash |
 </details>
 
-**Chart 1: how much cash is tied up.** Each bar is the 3-year IRR if that many days of revenue are stuck in working capital (one block = 4 points). More cash stuck means a lower return, so the 45-day assumption is optimistic.
-
-| Working capital | Days | 3-year IRR | Against the case |
-|---|---:|---|---:|
-| Case assumption | 45 | 🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩 **75.8%** | - |
-| Ramkrishna | 75 | 🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩 **49.8%** | **-26.0 pts** |
-| Sansera | 78 | 🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩 **48.0%** | **-27.8 pts** |
-| Bharat Forge | 105 | 🟩🟩🟩🟩🟩🟩🟩🟩🟩 **36.4%** | **-39.4 pts** |
-
-**Chart 2: where the quote-cycle days go (simulated).** Each bar is one stage's share of elapsed days across 60 simulated RFQs (one block = 1.5 points). Approval wait is the biggest. This is generated data, not a real plant.
-- **Approval wait** 🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧 **26.7%**
-- Routing 🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧 **21.1%**
-- Send 🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧 **18.2%**
-- Costing 🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧 **17.3%**
-- Intake 🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧 **16.7%**
+<p align="center"><img src="docs/chart_irr_working_capital.png" alt="Bar chart: 3-year IRR is 75.8% at the case's 45 working-capital days, then 49.8% (Ramkrishna, 75 days), 48.0% (Sansera, 78 days) and 36.4% (Bharat Forge, 105 days)" width="49%" /> <img src="docs/chart_cycle_stages.png" alt="Bar chart of simulated quote-cycle days by stage: Approval wait 26.7%, Routing 21.1%, Send 18.2%, Costing 17.3%, Intake 16.7%" width="49%" /></p>
+<p align="center"><sub><b>Left:</b> more cash stuck in working capital means a lower return, so the 45-day assumption is optimistic. <b>Right:</b> approval wait is the biggest share of the simulated cycle. This is generated data, not a real plant.</sub></p>
 
 ## Recommendation
 Quote cycle is modelled at **9 working days against a 4-day target**. **Fund measurement and a reversible workflow pilot. Do not approve full costing automation yet.** The model cannot prove that delay, rather than price, fit or capacity, is why RFQs are lost.
