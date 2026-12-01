@@ -37,20 +37,22 @@
 | Estimator hours released | 5,400 gross, 4,680 net | Capacity, not cash |
 </details>
 
-**Chart 1: how much cash is tied up.** Each bar is the 3-year IRR if that many days of revenue are stuck in working capital: the case's own 45 days, then the cash cycles of Ramkrishna, Sansera and Bharat Forge. More cash stuck means a lower return, so the 45-day assumption is optimistic.
+**Chart 1: how much cash is tied up.** Each bar is the 3-year IRR if that many days of revenue are stuck in working capital: the case's own 45 days, then the cash cycles of Ramkrishna, Sansera and Bharat Forge. Values: 75.8%, 49.8%, 48.0%, 36.4%. More cash stuck means a lower return, so the 45-day assumption is optimistic.
 ```mermaid
+%%{init: {"xyChart": {"showDataLabel": true, "width": 720, "height": 380}, "themeVariables": {"xyChart": {"plotColorPalette": "#0f8f84"}}}}%%
 xychart-beta
   title "3-year IRR (%) at each working-capital level"
-  x-axis ["Case 45d: 75.8", "Ramkrishna 75d: 49.8", "Sansera 78d: 48.0", "Bharat Forge 105d: 36.4"]
-  y-axis "IRR %" 0 --> 80
+  x-axis ["Case 45d", "Ramkrishna 75d", "Sansera 78d", "Bharat Forge 105d"]
+  y-axis "IRR %" 0 --> 90
   bar [75.8, 49.8, 48.0, 36.4]
 ```
-**Chart 2: where the quote-cycle days go (simulated).** Each bar is one stage's share of elapsed days across 60 simulated RFQs. Approval wait is the biggest at 26.7%. This is generated data, not a real plant.
+**Chart 2: where the quote-cycle days go (simulated).** Each bar is one stage's share of elapsed days across 60 simulated RFQs. Approval 26.7%, Routing 21.1%, Send 18.2%, Costing 17.3%, Intake 16.7%: approval wait is the biggest. This is generated data, not a real plant.
 ```mermaid
+%%{init: {"xyChart": {"showDataLabel": true, "width": 720, "height": 380}, "themeVariables": {"xyChart": {"plotColorPalette": "#d98a1b"}}}}%%
 xychart-beta
   title "Simulated cycle: % of elapsed days by stage"
-  x-axis ["Approval 26.7", "Routing 21.1", "Send 18.2", "Costing 17.3", "Intake 16.7"]
-  y-axis "% of days" 0 --> 30
+  x-axis ["Approval", "Routing", "Send", "Costing", "Intake"]
+  y-axis "% of days" 0 --> 35
   bar [26.7, 21.1, 18.2, 17.3, 16.7]
 ```
 
@@ -93,9 +95,7 @@ Receivable days apply to revenue; inventory and payable days apply to material c
 </details>
 
 ## The product
-<p align="center"><a href="https://suvampriyaranjansahoo.github.io/MarginLadder-Volume-Tier-Cost-Pricing-Engine/business_dashboard.html"><img src="docs/dash_decision.png" alt="Investment decision dashboard" width="49%" /></a> <a href="https://suvampriyaranjansahoo.github.io/MarginLadder-Volume-Tier-Cost-Pricing-Engine/business_dashboard.html"><img src="docs/dash_risk.png" alt="Risk and sensitivity dashboard" width="49%" /></a></p>
-
-**Try it:** change steel price, yield, cycle time or working-capital days and see if unit contribution survives. Calculate a tiered quote, open its saved snapshot, then approve a quote above ₹25 lakh and read the audit trail. The forging simulator is illustrative, not a Bharat Forge cost model.
+<p align="center"><a href="https://suvampriyaranjansahoo.github.io/MarginLadder-Volume-Tier-Cost-Pricing-Engine/business_dashboard.html"><img src="docs/dash_decision.png" alt="Investment decision dashboard" width="49%" /></a> <a href="https://suvampriyaranjansahoo.github.io/MarginLadder-Volume-Tier-Cost-Pricing-Engine/business_dashboard.html"><img src="docs/dash_risk.png" alt="Risk and sensitivity dashboard" width="49%" /></a><br><b>Try it:</b> change steel price, yield, cycle time or working-capital days and see if unit contribution survives. Calculate a tiered quote, open its saved snapshot, then approve a quote above ₹25 lakh and read the audit trail. The forging simulator is illustrative, not a Bharat Forge cost model.</p>
 
 ## Pick your role
 | If you hire for | Start here | What it shows |
