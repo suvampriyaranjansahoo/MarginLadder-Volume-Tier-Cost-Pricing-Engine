@@ -37,24 +37,21 @@
 | Estimator hours released | 5,400 gross, 4,680 net | Capacity, not cash |
 </details>
 
-**Chart 1: how much cash is tied up.** Each bar is the 3-year IRR if that many days of revenue are stuck in working capital: the case's own 45 days, then the cash cycles of Ramkrishna, Sansera and Bharat Forge. Values: 75.8%, 49.8%, 48.0%, 36.4%. More cash stuck means a lower return, so the 45-day assumption is optimistic.
-```mermaid
-%%{init: {"xyChart": {"showDataLabel": true, "width": 720, "height": 380}, "themeVariables": {"xyChart": {"plotColorPalette": "#0f8f84"}}}}%%
-xychart-beta
-  title "3-year IRR (%) at each working-capital level"
-  x-axis ["Case 45d", "Ramkrishna 75d", "Sansera 78d", "Bharat Forge 105d"]
-  y-axis "IRR %" 0 --> 90
-  bar [75.8, 49.8, 48.0, 36.4]
-```
-**Chart 2: where the quote-cycle days go (simulated).** Each bar is one stage's share of elapsed days across 60 simulated RFQs. Approval 26.7%, Routing 21.1%, Send 18.2%, Costing 17.3%, Intake 16.7%: approval wait is the biggest. This is generated data, not a real plant.
-```mermaid
-%%{init: {"xyChart": {"showDataLabel": true, "width": 720, "height": 380}, "themeVariables": {"xyChart": {"plotColorPalette": "#d98a1b"}}}}%%
-xychart-beta
-  title "Simulated cycle: % of elapsed days by stage"
-  x-axis ["Approval", "Routing", "Send", "Costing", "Intake"]
-  y-axis "% of days" 0 --> 35
-  bar [26.7, 21.1, 18.2, 17.3, 16.7]
-```
+**Chart 1: how much cash is tied up.** Each bar is the 3-year IRR if that many days of revenue are stuck in working capital (one block = 4 points). More cash stuck means a lower return, so the 45-day assumption is optimistic.
+
+| Working capital | Days | 3-year IRR | Against the case |
+|---|---:|---|---:|
+| Case assumption | 45 | 🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩 **75.8%** | - |
+| Ramkrishna | 75 | 🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩 **49.8%** | **-26.0 pts** |
+| Sansera | 78 | 🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩 **48.0%** | **-27.8 pts** |
+| Bharat Forge | 105 | 🟩🟩🟩🟩🟩🟩🟩🟩🟩 **36.4%** | **-39.4 pts** |
+
+**Chart 2: where the quote-cycle days go (simulated).** Each bar is one stage's share of elapsed days across 60 simulated RFQs (one block = 1.5 points). Approval wait is the biggest. This is generated data, not a real plant.
+- **Approval wait** 🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧 **26.7%**
+- Routing 🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧 **21.1%**
+- Send 🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧 **18.2%**
+- Costing 🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧 **17.3%**
+- Intake 🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧 **16.7%**
 
 ## Recommendation
 Quote cycle is modelled at **9 working days against a 4-day target**. **Fund measurement and a reversible workflow pilot. Do not approve full costing automation yet.** The model cannot prove that delay, rather than price, fit or capacity, is why RFQs are lost.
@@ -69,7 +66,10 @@ Quote cycle is modelled at **9 working days against a 4-day target**. **Fund mea
 
 ```mermaid
 flowchart LR
-  G1{"Costing over 40%<br/>of observed cycle time?"} -- yes --> S1["Narrow scope to costing first"]; G2{"Under 25% of 20+ coded<br/>lost RFQs delay-related?"} -- yes --> S2["Stop after the pilot gate"]; G3{"Spare capacity<br/>below the 46% fit?"} -- yes --> S3["Re-run economics for displacement"]; G4{"Win-back under 10%<br/>after six months?"} -- yes --> S4["Do not fund the next release"]
+  G1{"Costing over 40%<br/>of observed cycle time?"} -- yes --> S1["Narrow scope to costing first"]
+  G2{"Under 25% of 20+ coded<br/>lost RFQs delay-related?"} -- yes --> S2["Stop after the pilot gate"]
+  G3{"Spare capacity<br/>below the 46% fit?"} -- yes --> S3["Re-run economics for displacement"]
+  G4{"Win-back under 10%<br/>after six months?"} -- yes --> S4["Do not fund the next release"]
 ```
 </details>
 
